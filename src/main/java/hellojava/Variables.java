@@ -8,5 +8,8 @@ public class Variables {
 
         String toPrint = "Your result is " + result;
         System.out.println(toPrint);
+
+        double decResult = number + 5.32;
+        System.out.println(decResult);
     }
 }
