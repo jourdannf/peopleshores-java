@@ -3,12 +3,23 @@ package hellojava;
 public class Shop {
     public static void main(String[] args) {
         InventoryItem item1 = new InventoryItem("shoes");
-        Sale firstSale = new Sale(item1, 30, 12);
+        Sale firstSale = new Sale(item1, 30, -1);
 
-        System.out.println("I bought " + firstSale.item().name() + " for " + totalCost(firstSale) + " dollars.");
+        Double total = totalCost(firstSale);
+
+        if (total == null) {
+            System.out.println("Error!");
+        }else {
+            System.out.println("I bought " + firstSale.item().name() + " for " + total + " dollars.");
+        }
+
     }
 
-    public static double totalCost(Sale s) {
+    public static Double totalCost(Sale s) {
+        if (s.quantity() <= 0) {
+            return null;
+        }
+
         double fullPrice = s.price() * s.quantity();
 
         if (s.quantity() > 10) {
