@@ -14,5 +14,9 @@ public class Variables {
 
         boolean var = true;
         System.out.println(var);
+
+        Double d = 5.2;
+        int i = d.intValue();
+        System.out.println(i);
     }
 }
