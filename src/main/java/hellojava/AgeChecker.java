@@ -12,7 +12,12 @@ public class AgeChecker {
             System.out.println("You are old enough.");
         }else {
             int ageLeft = 18 - age;
-            System.out.println("You must be " + ageLeft + " years older to enter.");
+
+            if (ageLeft == 1) {
+                System.out.println("You must be 1 year older to enter.");
+            }else {
+                System.out.println("You must be " + ageLeft + " years older to enter.");
+            }
         }
     }
 }
