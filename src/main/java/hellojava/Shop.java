@@ -15,7 +15,7 @@ public class Shop {
 
     }
 
-    public static Double totalCost(Sale s) {
+    static Double totalCost(Sale s) {
         if (s.quantity() <= 0) {
             return null;
         }
@@ -32,5 +32,5 @@ public class Shop {
     }
 
     record InventoryItem (String name) {}
-    public record Sale (InventoryItem item, int price, int quantity) {}
+    record Sale (InventoryItem item, int price, int quantity) {}
 }
