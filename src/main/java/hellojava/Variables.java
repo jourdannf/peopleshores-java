@@ -11,5 +11,8 @@ public class Variables {
 
         double decResult = number + 5.32;
         System.out.println(decResult);
+
+        boolean var = true;
+        System.out.println(var);
     }
 }
