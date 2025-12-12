@@ -6,10 +6,11 @@ public class CalculatorGame {
         Player jour = new Player("Jourdann", 27);
         HighScore highScore = new HighScore(jour, 100);
 
-//        System.out.println(jour);
-        System.out.println(createPlayer());
-        System.out.println(addQuestion(2, 2));
-        System.out.println(highScore);
+        Player p = createPlayer();
+        int score = addQuiz(5);
+
+        HighScore pHighScore = new HighScore(p, score);
+        System.out.println(pHighScore);
     }
 
     static Player createPlayer() {
@@ -40,6 +41,18 @@ public class CalculatorGame {
         }
 
         return false;
+    }
+
+    public static int addQuiz(int length) {
+        int score = 0;
+
+        for (int i = 0; i < length; i ++){
+            if (addQuestion(2,2)) {
+                score++;
+            }
+        }
+
+        return score;
     }
 
     record Player(String name, int age) {}
