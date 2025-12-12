@@ -25,7 +25,7 @@ public class CalculatorGame {
         }else if (option == 3) {
             score = powerQuiz(5);
         }else if (option == 4) {
-            score = boolQuestion();
+            score = boolQuiz();
         }
 
         HighScore pHighScore = new HighScore(p, score);
@@ -137,26 +137,42 @@ public class CalculatorGame {
         return score;
     }
 
-    public static int boolQuestion(){
+    public static boolean boolQuestion(boolean a, boolean b, String playerAns){
+
+        Scanner input = new Scanner(System.in);
+
+        String finalAns = String.valueOf(a && b);
+
+        return playerAns.equalsIgnoreCase(finalAns);
+
+    }
+
+    public static int boolQuiz() {
         int score = 0;
 
         Scanner input = new Scanner(System.in);
 
-
         boolean a = new Random().nextBoolean();
         boolean b = new Random().nextBoolean();
-
-        String finalAns = String.valueOf(a && b);
-
         System.out.println(a + " AND " + b + "?");
+
         String ans = input.nextLine();
 
-        if (ans.equalsIgnoreCase(finalAns)) {
-            score++;
+        while (!ans.equalsIgnoreCase("exit")) {
+            if(boolQuestion(a, b, ans)) {
+                score++;
+            }
+
+            a = new Random().nextBoolean();
+            b = new Random().nextBoolean();
+            System.out.println(a + " AND " + b + "?");
+            ans = input.nextLine();
         }
 
         return score;
     }
+
+
 
     record Player(String name, int age) {}
     record HighScore(Player name, int score) {}
