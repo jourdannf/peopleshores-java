@@ -1,4 +1,5 @@
 package calculatorgame;
+import java.util.Random;
 import java.util.Scanner;
 
 public class CalculatorGame {
@@ -6,9 +7,10 @@ public class CalculatorGame {
         Player jour = new Player("Jourdann", 27);
         HighScore highScore = new HighScore(jour, 100);
 
+
         Player p = createPlayer();
 
-        System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo \n 3. Exponentials");
+        System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo \n 3. Exponential\n 4. Boolean");
 
         Scanner input = new Scanner(System.in);
 
@@ -22,8 +24,9 @@ public class CalculatorGame {
             score = moduloQuiz(5);
         }else if (option == 3) {
             score = powerQuiz(5);
+        }else if (option == 4) {
+            score = boolQuestion();
         }
-
 
         HighScore pHighScore = new HighScore(p, score);
         System.out.println(pHighScore);
@@ -129,6 +132,27 @@ public class CalculatorGame {
             if(powerQuestion(a,b)) {
                 score ++;
             }
+        }
+
+        return score;
+    }
+
+    public static int boolQuestion(){
+        int score = 0;
+
+        Scanner input = new Scanner(System.in);
+
+
+        boolean a = new Random().nextBoolean();
+        boolean b = new Random().nextBoolean();
+
+        String finalAns = String.valueOf(a && b);
+
+        System.out.println(a + " AND " + b + "?");
+        String ans = input.nextLine();
+
+        if (ans.equalsIgnoreCase(finalAns)) {
+            score++;
         }
 
         return score;
