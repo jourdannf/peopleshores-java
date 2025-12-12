@@ -7,7 +7,21 @@ public class CalculatorGame {
         HighScore highScore = new HighScore(jour, 100);
 
         Player p = createPlayer();
-        int score = addQuiz(5);
+
+        System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo");
+
+        Scanner input = new Scanner(System.in);
+
+        int option = input.nextInt();
+
+        int score = 0;
+
+        if (option == 1) {
+            score = addQuiz(5);
+        }else if (option == 2) {
+            score = moduloQuiz(5);
+        }
+
 
         HighScore pHighScore = new HighScore(p, score);
         System.out.println(pHighScore);
