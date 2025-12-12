@@ -7,7 +7,7 @@ public class CalculatorGame {
         HighScore highScore = new HighScore(jour, 100);
 
         Player p = createPlayer();
-        int score = addQuiz(5);
+        int score = moduloQuiz(5);
 
         HighScore pHighScore = new HighScore(p, score);
         System.out.println(pHighScore);
@@ -49,6 +49,34 @@ public class CalculatorGame {
         for (int i = 0; i < length; i ++){
             if (addQuestion(2,2)) {
                 score++;
+            }
+        }
+
+        return score;
+    }
+
+    public static boolean moduloQuestion(int a, int b){
+        //Returns true if player's addition is correct
+        //Returns false if player's addition is wrong
+
+        int finalAns = a % b;
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("What's the result of " + a + " % " + b + "?");
+        int playerAns = input.nextInt();
+
+        if (playerAns == finalAns) return true;
+
+        return false;
+    }
+
+    public static int moduloQuiz(int length) {
+        int score = 0;
+
+        for (int i = 0; i < length; i++ ){
+            if (moduloQuestion(2,2)) {
+                score ++;
             }
         }
 
