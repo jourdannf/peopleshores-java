@@ -7,7 +7,7 @@ public class CalculatorGame {
         HighScore highScore = new HighScore(jour, 100);
 
         Player p = createPlayer();
-        int score = moduloQuiz(5);
+        int score = addQuiz(5);
 
         HighScore pHighScore = new HighScore(p, score);
         System.out.println(pHighScore);
@@ -47,7 +47,10 @@ public class CalculatorGame {
         int score = 0;
 
         for (int i = 0; i < length; i ++){
-            if (addQuestion(2,2)) {
+            int a = (int) (Math.random() * 100) + 1;
+            int b = (int) (Math.random() * 100) + 1;
+
+            if (addQuestion(a, b)) {
                 score++;
             }
         }
@@ -73,9 +76,11 @@ public class CalculatorGame {
 
     public static int moduloQuiz(int length) {
         int score = 0;
+        int a = (int) (Math.random() * 100) + 1;
+        int b = (int) (Math.random() * 100) + 1;
 
         for (int i = 0; i < length; i++ ){
-            if (moduloQuestion(2,2)) {
+            if (moduloQuestion(a, b)) {
                 score ++;
             }
         }
