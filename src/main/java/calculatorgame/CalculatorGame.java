@@ -8,7 +8,7 @@ public class CalculatorGame {
 
         Player p = createPlayer();
 
-        System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo");
+        System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo \n 3. Exponentials");
 
         Scanner input = new Scanner(System.in);
 
@@ -20,6 +20,8 @@ public class CalculatorGame {
             score = addQuiz(5);
         }else if (option == 2) {
             score = moduloQuiz(5);
+        }else if (option == 3) {
+            score = powerQuiz(5);
         }
 
 
@@ -95,6 +97,36 @@ public class CalculatorGame {
 
         for (int i = 0; i < length; i++ ){
             if (moduloQuestion(a, b)) {
+                score ++;
+            }
+        }
+
+        return score;
+    }
+
+    public static boolean powerQuestion(int a , int b) {
+        int finalAns = (int) Math.pow(a, b);
+
+        Scanner input = new Scanner(System.in);
+        System.out.println("What is " + a + " to the power of " + b + "?");
+
+        int playerAns = input.nextInt();
+
+        if (playerAns == finalAns) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static int powerQuiz(int length) {
+        int score = 0;
+
+        for (int i = 0; i < length; i ++){
+            int a = (int) (Math.random() * 100) + 1;
+            int b = (int) (Math.random() * 100) + 1;
+
+            if(powerQuestion(a,b)) {
                 score ++;
             }
         }
