@@ -8,6 +8,7 @@ public class CalculatorGame {
 
 //        System.out.println(jour);
         System.out.println(createPlayer());
+        System.out.println(addQuestion(2, 2));
         System.out.println(highScore);
     }
 
@@ -21,6 +22,24 @@ public class CalculatorGame {
         int age = input.nextInt();
 
         return new Player(name, age);
+    }
+
+    public static boolean addQuestion(int a, int b){
+        //Returns true if player's addition is correct
+        //Returns false if player's addition is wrong
+
+        int finalAns = a + b;
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("What's the result of " + a + " + " + b + "?");
+        int playerAns = input.nextInt();
+
+        if (playerAns == finalAns) {
+            return true;
+        }
+
+        return false;
     }
 
     record Player(String name, int age) {}
