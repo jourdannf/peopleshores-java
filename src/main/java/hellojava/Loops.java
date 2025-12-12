@@ -2,15 +2,7 @@ package hellojava;
 
 public class Loops {
     public static void main(String[] args) {
-//        int num = 20;
-//        int sum = 0;
-//
-//        while (num > 0){
-//            sum += num;
-//            num -= 1;
-//        }
-//
-//        System.out.println("Sum: " + sum);
+
 
         for (int i = 2; i <= 100; i++) {
             int sum = 0;
@@ -29,5 +21,18 @@ public class Loops {
                 System.out.println("Sum and Formula are not equal");
             }
         }
+
+        System.out.println("Result for 4: " + sumTo(4));
+    }
+
+    static int sumTo(int n) {
+        int sum = 0;
+
+        while (n > 0){
+            sum += n;
+            n -= 1;
+        }
+
+        return sum;
     }
 }
