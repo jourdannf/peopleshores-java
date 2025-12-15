@@ -9,6 +9,7 @@ public class CalculatorGame {
         HighScore highScore = new HighScore(jour, 100);
 
         HighScore[] highScores = new HighScore[5];
+        int length = 5;
 
         Player p = createPlayer();
 
@@ -38,6 +39,10 @@ public class CalculatorGame {
                 score = boolQuiz(5);
             }else if (opt == 5) {
                 System.out.println(Arrays.toString(highScores));
+            }
+
+            if (index > length - 1) {
+                index = 0;
             }
 
             highScores[index] = new HighScore(p, score);
