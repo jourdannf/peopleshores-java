@@ -7,6 +7,7 @@ public class CalculatorGame {
         Player jour = new Player("Jourdann", 27);
         HighScore highScore = new HighScore(jour, 100);
 
+        HighScore[] highScores = new HighScore[5];
 
         Player p = createPlayer();
 
