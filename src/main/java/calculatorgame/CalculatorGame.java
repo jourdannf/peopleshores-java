@@ -15,18 +15,25 @@ public class CalculatorGame {
 
         Scanner input = new Scanner(System.in);
 
-        int option = input.nextInt();
+        String option = input.nextLine();
 
         int score = 0;
 
-        if (option == 1) {
-            score = addQuiz(5);
-        }else if (option == 2) {
-            score = moduloQuiz(5);
-        }else if (option == 3) {
-            score = powerQuiz(5);
-        }else if (option == 4) {
-            score = boolQuiz();
+        while(!option.equalsIgnoreCase("exit")) {
+            int opt = Integer.parseInt(option);
+
+            if (opt == 1) {
+                score = addQuiz(5);
+            }else if (opt == 2) {
+                score = moduloQuiz(5);
+            }else if (opt == 3) {
+                score = powerQuiz(5);
+            }else if (opt == 4) {
+                score = boolQuiz(5);
+            }
+
+            System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo \n 3. Exponential\n 4. Boolean");
+            option = input.nextLine();
         }
 
         HighScore pHighScore = new HighScore(p, score);
@@ -150,7 +157,7 @@ public class CalculatorGame {
 
     }
 
-    public static int boolQuiz() {
+    public static int boolQuiz(int length) {
         int score = 0;
 
         Scanner input = new Scanner(System.in);
@@ -161,18 +168,23 @@ public class CalculatorGame {
 
         String ans = input.nextLine();
 
-        while (!ans.equalsIgnoreCase("exit")) {
-            if (!(ans.equalsIgnoreCase("true") || ans.equalsIgnoreCase("false"))) {
-                System.out.println("Answer not recognized. Please try again.");
-            }else {
-                if(boolQuestion(a, b, ans)) {
-                    score++;
-                }
+        for (int i = 0; i < length; i ++) {
 
-                a = new Random().nextBoolean();
-                b = new Random().nextBoolean();
-                System.out.println(a + " AND " + b + "?");
+            if (!(ans.equalsIgnoreCase("true") || ans.equalsIgnoreCase("false"))) {
+                do {
+                    System.out.println("Answer not recognized. Please try again.");
+                    ans = input.nextLine();
+                }while (!(ans.equalsIgnoreCase("true") || ans.equalsIgnoreCase("false")));
             }
+
+            if (boolQuestion(a, b, ans)) {
+                score++;
+            }
+
+            a = new Random().nextBoolean();
+            b = new Random().nextBoolean();
+            System.out.println(a + " AND " + b + "?");
+
             ans = input.nextLine();
 
         }
