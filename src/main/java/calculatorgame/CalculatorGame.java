@@ -143,6 +143,8 @@ public class CalculatorGame {
 
         String finalAns = String.valueOf(a && b);
 
+
+
         return playerAns.equalsIgnoreCase(finalAns);
 
     }
@@ -159,14 +161,19 @@ public class CalculatorGame {
         String ans = input.nextLine();
 
         while (!ans.equalsIgnoreCase("exit")) {
-            if(boolQuestion(a, b, ans)) {
-                score++;
-            }
+            if (!(ans.equalsIgnoreCase("true") || ans.equalsIgnoreCase("false"))) {
+                System.out.println("Answer not recognized. Please try again.");
+            }else {
+                if(boolQuestion(a, b, ans)) {
+                    score++;
+                }
 
-            a = new Random().nextBoolean();
-            b = new Random().nextBoolean();
-            System.out.println(a + " AND " + b + "?");
+                a = new Random().nextBoolean();
+                b = new Random().nextBoolean();
+                System.out.println(a + " AND " + b + "?");
+            }
             ans = input.nextLine();
+
         }
 
         return score;
