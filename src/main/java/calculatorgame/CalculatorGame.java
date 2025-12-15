@@ -1,4 +1,5 @@
 package calculatorgame;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -11,15 +12,20 @@ public class CalculatorGame {
 
         Player p = createPlayer();
 
-        System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo \n 3. Exponential\n 4. Boolean");
+        System.out.println("Which quiz did you want to take?\n" +
+                "1. Addition\n 2. Modulo \n 3. Exponential\n " +
+                "4. Boolean\n 5. Print out your scores");
 
         Scanner input = new Scanner(System.in);
 
         String option = input.nextLine();
 
         int score = 0;
+        int index = 0;
 
         while(!option.equalsIgnoreCase("exit")) {
+            findHighestScore(highScores);
+
             int opt = Integer.parseInt(option);
 
             if (opt == 1) {
@@ -30,9 +36,16 @@ public class CalculatorGame {
                 score = powerQuiz(5);
             }else if (opt == 4) {
                 score = boolQuiz(5);
+            }else if (opt == 5) {
+                System.out.println(Arrays.toString(highScores));
             }
 
-            System.out.println("Which quiz did you want to take?\n 1. Addition\n 2. Modulo \n 3. Exponential\n 4. Boolean");
+            highScores[index] = new HighScore(p, score);
+
+            index ++;
+            System.out.println("Which quiz did you want to take?\n" +
+                    "1. Addition\n 2. Modulo \n 3. Exponential\n " +
+                    "4. Boolean\n 5. Print out your scores");
             option = input.nextLine();
         }
 
@@ -50,6 +63,18 @@ public class CalculatorGame {
         int age = input.nextInt();
 
         return new Player(name, age);
+    }
+
+    static void findHighestScore(HighScore[] playerScores) {
+        int bestScore = 0;
+
+        for (HighScore s : playerScores) {
+            if (s != null && s.score() > bestScore) {
+                bestScore = s.score();
+            }
+
+        }
+        System.out.println("Score to Beat: " + bestScore);
     }
 
     public static boolean addQuestion(int a, int b){
