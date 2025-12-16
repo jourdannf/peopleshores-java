@@ -11,7 +11,10 @@ public class GuessingGame {
 
         Scanner input = new Scanner(System.in);
         System.out.println("How many rounds do you want to play? ");
-        int rounds = Integer.parseInt(input.nextLine());
+        while (!input.hasNextInt()) {
+            System.out.println("Input is not a valid number.\n How many rounds do you want to play? ");
+        }
+        int rounds = input.nextInt();
 
         for(int i = 0; i < rounds; ++i) {
             System.out.println("\n Round " + (i + 1) + "\n");
@@ -45,9 +48,18 @@ public class GuessingGame {
     public static int chooseNumber (Player p) {
         Scanner input = new Scanner(System.in);
         System.out.println(p.name + ", please choose a number in between 1 - 50: ");
+        while (!input.hasNextInt()){
+            System.out.println("Input is not a valid number.\n" + p.name + ", please choose a number in between 1 - 50: ");
+            input.next();
+        }
 
+        int target = input.nextInt();
 
-        int target = Integer.parseInt(input.nextLine());
+        while (target > 50 || target < 1) {
+            System.out.println("Input is outside of the range 1-50\n" + p.name + ", please choose a number in between 1 - 50: ");
+
+            target = input.nextInt();
+        }
 
         System.out.println("\n".repeat(40));
 
@@ -57,6 +69,12 @@ public class GuessingGame {
     public static int makeGuess (String guesser, String picker) {
         System.out.println(guesser + ", guess the number " + picker + " chose: ");
         Scanner input = new Scanner(System.in);
+
+        while (input.hasNextInt()) {
+            System.out.println("Input not a valid number.\n" + guesser + ", guess the number " + picker + " chose: ");
+
+            input.next();
+        }
 
         return Integer.parseInt(input.nextLine());
 
