@@ -116,16 +116,37 @@ public class GuessingGame {
     }
 
     public static void makeCPUGuess (int target, Player playerA) {
-        Random random = new Random();
+//        Random random = new Random();
+//
+//        int guess = random.nextInt(51);
+//
+//        while (guess != target) {
+//            ++ playerA.score;
+//            System.out.println("The computer guessed: " + guess);
+//            guess = random.nextInt(50) + 1;
+//        }
+        ;
+        int start = 1;
+        int end = 50;
 
-        int guess = random.nextInt(51);
+        while (start <= end) {
+            int guess = (start + end)/2;
 
-        while (guess != target) {
-            ++ playerA.score;
+            if (guess == target) {
+                System.out.println("The computer correctly guessed: " + guess);
+                break;
+            }
+
+            ++playerA.score;
             System.out.println("The computer guessed: " + guess);
-            guess = random.nextInt(50) + 1;
+
+            if (guess < target) {
+                start = guess + 1;
+            }else {
+                end = guess - 1;
+            }
         }
-        System.out.println("The computer correctly guessed: " + guess);
+
     }
 
     public static void playAgainstCPU (int rounds, Player playerA, Player computer) {
@@ -141,9 +162,9 @@ public class GuessingGame {
             System.out.println("Okay, now it's time for your turn to guess the computer's chosen number.");
 
             int guess = makeGuess(playerA.name, "Computer");
-            computer.guess = random.nextInt(50) + 1;
+            int pick = random.nextInt(50) + 1;
 
-            playRound(playerA, computer.guess, computer);
+            playRound(playerA, pick, computer);
 
         }
     }
