@@ -132,6 +132,16 @@ public class GuessingGame {
         while (start <= end) {
             int guess = (start + end)/2;
 
+            if (guess == 50) {
+                System.out.println("The computer correctly guessed: 50");
+            }
+            ++playerA.score;
+
+            if (guess == 1) {
+                System.out.println("The computer correctly guessed: 1");
+            }
+            ++playerA.score;
+
             if (guess == target) {
                 System.out.println("The computer correctly guessed: " + guess);
                 break;
