@@ -13,6 +13,12 @@ public class LotterySystem {
             player = getUserInfo();
         }
 
+        Integer[] lottery = new Integer[6];
+
+        lottery = getNumbers(lottery);
+
+
+
     }
 
     static User getUserInfo() {
@@ -63,7 +69,7 @@ public class LotterySystem {
         return new User(name, month, day, year);
     }
 
-    public static boolean ageIsWrong(User player) {
+    static boolean ageIsWrong(User player) {
         boolean ageCheck = false;
 
         while (!ageCheck) {
@@ -88,6 +94,41 @@ public class LotterySystem {
         }
 
         return false;
+    }
+
+    public static void pickNumbers() {
+        System.out.println("You will now pick six lottery numbers that range from 1-49");
+
+    }
+
+    public static Integer[] getNumbers(Integer[] lottery) {
+        Scanner input = new Scanner(System.in);
+        boolean invalidInput = true;
+
+        for (int index = 0; index < 7; ++index) {
+            System.out.println("Choose your " + (index + 1) + "number: " );
+            int choice = input.nextInt();
+
+            while (invalidInput) {
+                if (choice < 1 || choice > 49) {
+                    System.out.println("Invalid input. Please pick a number in between 1-49.");
+                    choice = input.nextInt();
+                }else if (Arrays.asList(lottery).contains(choice)) {
+                    System.out.println("Invalid input. Please pick a number you haven't chosen already.");
+                    choice = input.nextInt();
+                }else {
+                    invalidInput = false;
+                }
+
+            }
+
+            lottery[index] = choice;
+        }
+
+
+
+        return lottery;
+
     }
 
 }
