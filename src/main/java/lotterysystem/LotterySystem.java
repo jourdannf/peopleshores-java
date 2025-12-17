@@ -9,27 +9,8 @@ public class LotterySystem {
     public static void main(String[] args) {
         User player = getUserInfo();
 
-        boolean ageCheck = false;
-
-        while (!ageCheck) {
-            int potentialAge = 2024 - player.bdayYr();
-
-            if (potentialAge < 18 || potentialAge > 100) {
-                System.out.println("You do not meet the age requirements for this game. Please try again.");
-                player = getUserInfo();
-            }else if (potentialAge == 18) {
-                if (player.bdayMonth() == 6 && player.bdayDay() > 10) {
-                    System.out.println("You do not meet the age requirements for this game. Please try again.");
-                    player = getUserInfo();
-                }else if (player.bdayMonth() > 6) {
-                    System.out.println("You do not meet the age requirements for this game. Please try again.");
-                    player = getUserInfo();
-                }else {
-                    ageCheck = true;
-                }
-            }else {
-                ageCheck = true;
-            }
+        while(ageIsWrong(player)) {
+            player = getUserInfo();
         }
 
     }
@@ -82,7 +63,30 @@ public class LotterySystem {
         return new User(name, month, day, year);
     }
 
-    public static boolean checkAge() {
+    public static boolean ageIsWrong(User player) {
+        boolean ageCheck = false;
+
+        while (!ageCheck) {
+            int potentialAge = 2024 - player.bdayYr();
+
+            if (potentialAge < 18 || potentialAge > 100) {
+                System.out.println("You do not meet the age requirements for this game. Please try again.");
+                return true;
+            }else if (potentialAge == 18) {
+                if (player.bdayMonth() == 6 && player.bdayDay() > 10) {
+                    System.out.println("You do not meet the age requirements for this game. Please try again.");
+                    return true;
+                }else if (player.bdayMonth() > 6) {
+                    System.out.println("You do not meet the age requirements for this game. Please try again.");
+                    return true;
+                }else {
+                    ageCheck = true;
+                }
+            }else {
+                ageCheck = true;
+            }
+        }
+
         return false;
     }
 
