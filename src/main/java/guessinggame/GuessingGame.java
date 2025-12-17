@@ -1,36 +1,43 @@
 package guessinggame;
 
 import java.io.Console;
+import java.util.Random;
 import java.util.Scanner;
 
 public class GuessingGame {
     public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Hello! Welcome to The Guessing Game.");
 
         Player playerA = createPlayer("A");
-        Player playerB = createPlayer("B");
+        System.out.println("Did you want to play with a computer? (y/n)");
+        String response = input.nextLine();
+        while (!(response.equalsIgnoreCase("y") || response.equalsIgnoreCase("n"))) {
+            System.out.println("Input is not valid. Please respond with a \"y\" for yes or \"n\" for no.");
+            response = input.nextLine();
+        }
 
-        Scanner input = new Scanner(System.in);
         System.out.println("How many rounds do you want to play? ");
         while (!input.hasNextInt()) {
             System.out.println("Input is not a valid number.\n How many rounds do you want to play? ");
         }
         int rounds = input.nextInt();
 
-        for(int i = 0; i < rounds; ++i) {
-            System.out.println("\n Round " + (i + 1) + "\n");
-            int target = chooseNumber(playerA);
-            playerB.guess = makeGuess(playerB.name, playerA.name);
+        if (response.equalsIgnoreCase("y")) {
+            Player computer = new Player();
+            computer.name = "Computer";
 
-            playGame(playerB, target, playerA);
+            playAgainstCPU(rounds, playerA, computer);
+            System.out.println("Final Scores:\n" + playerA.name +"[" + playerA.score +"]\n" + computer.name + "[" + computer.score + "]" );
 
-            target = chooseNumber(playerB);
-            playerA.guess = makeGuess(playerA.name, playerB.name);
+        }else {
+            Player playerB = createPlayer("B");
 
-            playGame(playerA, target, playerB);
+            playAgainstHuman(rounds, playerA, playerB);
+            System.out.println("Final Scores:\n" + playerA.name +"[" + playerA.score +"]\n" + playerB.name + "[" + playerB.score + "]" );
+
         }
-
-        System.out.println("Final Scores:\n" + playerA.name +"[" + playerA.score +"]\n" + playerB.name + "[" + playerB.score + "]" );
-
     }
 
     public static Player createPlayer (String letter) {
@@ -70,7 +77,7 @@ public class GuessingGame {
         System.out.println(guesser + ", guess the number " + picker + " chose: ");
         Scanner input = new Scanner(System.in);
 
-        while (input.hasNextInt()) {
+        while (!input.hasNextInt()) {
             System.out.println("Input not a valid number.\n" + guesser + ", guess the number " + picker + " chose: ");
 
             input.next();
@@ -80,7 +87,7 @@ public class GuessingGame {
 
     }
 
-    public static void playGame (Player guesser, int target, Player picker) {
+    public static void playRound (Player guesser, int target, Player picker) {
         while(guesser.guess != target) {
             ++ picker.score;
             if (guesser.guess > target) {
@@ -90,6 +97,48 @@ public class GuessingGame {
             }
 
             guesser.guess = makeGuess(guesser.name, picker.name);
+        }
+    }
+
+    public static void playAgainstHuman (int rounds, Player playerA, Player playerB) {
+        for(int i = 0; i < rounds; ++i) {
+            System.out.println("\n Round " + (i + 1) + "\n");
+            int target = chooseNumber(playerA);
+            playerB.guess = makeGuess(playerB.name, playerA.name);
+
+            playRound(playerB, target, playerA);
+
+            target = chooseNumber(playerB);
+            playerA.guess = makeGuess(playerA.name, playerB.name);
+
+            playRound(playerA, target, playerB);
+        }
+    }
+
+    public static void playAgainstCPU (int rounds, Player playerA, Player computer) {
+
+        for (int i = 0; i < rounds; ++i) {
+            System.out.println("\n Round " + (i + 1) + "\n");
+            int target = chooseNumber(playerA);
+
+            Random random = new Random();
+
+            int guess = random.nextInt(51);
+
+            while (guess != target) {
+                ++ playerA.score;
+                System.out.println("The computer guessed: " + guess);
+                guess = random.nextInt(50) + 1;
+            }
+            System.out.println("The computer correctly guessed: " + guess);
+
+            System.out.println("Okay, now it's time for your turn to guess the computer's chosen number.");
+
+            guess = makeGuess(playerA.name, "Computer");
+            computer.guess = random.nextInt(50) + 1;
+
+            playRound(playerA, computer.guess, computer);
+
         }
     }
 
