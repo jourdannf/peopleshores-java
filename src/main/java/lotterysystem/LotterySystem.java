@@ -25,6 +25,8 @@ public class LotterySystem {
             boolean lotteryDrawn = false;
             int min = 0;
             int max = 0;
+            int[] winningAmount = {1,2,4,8};
+
 
             System.out.println("It's time to start the lottery!");
 
@@ -104,13 +106,13 @@ public class LotterySystem {
                         if (correctAns == 6) {
                             System.out.println("Congrats! You won jackpot!");
                         } else if (correctAns == 5) {
-                            System.out.println("Congrats! You won £8.");
+                            System.out.println("Congrats! You won £"+ winningAmount[3] +".");
                         } else if (correctAns == 4) {
-                            System.out.println("Congrats! You won £4.");
+                            System.out.println("Congrats! You won £"+ winningAmount[2] +".");
                         } else if (correctAns == 3) {
-                            System.out.println("Congrats! You won £2.");
+                            System.out.println("Congrats! You won £"+ winningAmount[1] +".");
                         } else if (correctAns == 2) {
-                            System.out.println("Congrats! You won £1.");
+                            System.out.println("Congrats! You won £"+ winningAmount[0] +".");
                         } else if (correctAns <= 1) {
                             System.out.println("Sorry :( You didn't win anything.");
                         }
@@ -119,8 +121,24 @@ public class LotterySystem {
                     }else {
                         System.out.println("You haven't drawn your numbers or run the lottery. Please do that first before you check if you've won.");
                     }
+                } else if (menuOpt == 5) {
+                    if (lotteryDrawn) {
+                        System.out.println("The lottery has already been drawn. You cannot change the payout amounts after the lottery has been drawn.");
+                    }else {
+                        System.out.println("Decide how much you want to win based on how many lottery numbers you get correct.");
 
+                        for (int i = 0; i < 4; ++i) {
+                            System.out.println("How much did you want to win if you get " + (i + 2) + " numbers right?");
 
+                            winningAmount[i] = input.nextInt();
+
+                            while (i != 0 && winningAmount[i] < winningAmount[i-1]) {
+                                System.out.println("The amount you want to win if you get " + (i+2) + "correct must be greater than" +
+                                        " the amount you receive if you get " + (i+1) + " correct. Please try again.");
+                                winningAmount[i] = input.nextInt();
+                            }
+                        }
+                    }
                 }
             }
             System.out.println("Did you want to restart the game again? (y/n)");
@@ -224,6 +242,7 @@ public class LotterySystem {
                 2. Lucky dip
                 3. Run the lottery
                 4. Check if you won
+                5. Change the lottery prizes
                 """);
     }
 
