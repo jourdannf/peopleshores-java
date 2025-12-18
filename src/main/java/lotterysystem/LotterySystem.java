@@ -8,7 +8,6 @@ record User (String name, int bdayMonth, int bdayDay, int bdayYr) {};
 
 public class LotterySystem {
     public static void main(String[] args) {
-
         boolean runGame = true;
 
         while (runGame) {
@@ -22,9 +21,8 @@ public class LotterySystem {
             Integer[] lottery = new Integer[6];
             int correctAns = 0;
             boolean keepPlaying = true;
-
-            System.out.println(Arrays.toString(ticket));
-
+            boolean generatedNumbers = false;
+            boolean lotteryDrawn = false;
 
             System.out.println("It's time to start the lottery!");
 
@@ -35,34 +33,41 @@ public class LotterySystem {
                 int menuOpt = input.nextInt();
 
                 if (menuOpt == 1) {
+                    if (!generatedNumbers) {
+                        System.out.println("Pick six lottery numbers that range from 1-49");
+                        ticket = getNumbers();
+                        generatedNumbers = true;
 
-
-                    System.out.println("Pick six lottery numbers that range from 1-49");
-                    ticket = getNumbers();
-
-                    System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
-
-
-                } else if (menuOpt == 2) {
-                    ticket = generateComputerNumbers();
-
-                    System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
-
-
-                } else if (menuOpt == 3) {
-                    System.out.println("Calculating...");
-
-                    lottery = generateComputerNumbers();
-
-                    System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
-
-                    for (int i = 0; i < 6; i++) {
-                        if (lottery[i].equals(ticket[i])) {
-                            correctAns += 1;
-                        }
+                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+                    }else {
+                        System.out.println("You've already picked your numbers for this lottery draw.");
                     }
+                } else if (menuOpt == 2) {
+                    if (!generatedNumbers) {
+                        ticket = generateComputerNumbers();
+                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+                        generatedNumbers = true;
+                    }else {
+                        System.out.println("You've already picked your numbers for this lottery draw.");
+                    }
+                } else if (menuOpt == 3) {
+                    if (!lotteryDrawn) {
+                        System.out.println("Calculating...");
 
+                        lottery = generateComputerNumbers();
 
+                        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+
+                        for (int i = 0; i < 6; i++) {
+                            if (lottery[i].equals(ticket[i])) {
+                                correctAns += 1;
+                            }
+                        }
+
+                        lotteryDrawn = true;
+                    }else {
+                        System.out.println("The lottery has already been run.");
+                    }
                 } else if (menuOpt == 4) {
                     System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
                     System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
@@ -82,11 +87,8 @@ public class LotterySystem {
                     }
 
                     keepPlaying = false;
-
                 }
-
             }
-
             System.out.println("Did you want to restart the game again? (y/n)");
 
             Scanner input = new Scanner(System.in);
@@ -99,12 +101,12 @@ public class LotterySystem {
 
             if (response.equalsIgnoreCase("n")) {
                 runGame = false;
+            }else {
+                generatedNumbers = false;
+                lotteryDrawn = false;
             }
         }
     }
-
-
-
 
     static User getUserInfo() {
         boolean monthCheck = true;
