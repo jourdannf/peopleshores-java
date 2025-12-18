@@ -1,6 +1,7 @@
 package lotterysystem;
 
 import java.util.Arrays;
+import java.util.Random;
 import java.util.Scanner;
 
 record User (String name, int bdayMonth, int bdayDay, int bdayYr) {};
@@ -15,9 +16,23 @@ public class LotterySystem {
 
         Integer[] lottery = new Integer[6];
 
-        lottery = getNumbers(lottery);
+        System.out.println("It's time to start the lottery!\n Did you want to use a lucky dip to pick your numbers? (y/n)");
 
+        Scanner input = new Scanner(System.in);
+        String doLuckyDip = input.nextLine();
 
+        while (!(doLuckyDip.equalsIgnoreCase("y") || doLuckyDip.equalsIgnoreCase("n"))) {
+            System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
+            doLuckyDip = input.nextLine();
+        }
+
+        if (doLuckyDip.equalsIgnoreCase("y")) {
+            lottery = generateLotteryNumbers();
+        }else if (doLuckyDip.equalsIgnoreCase("n")){
+            System.out.println("Pick six lottery numbers that range from 1-49");
+
+            lottery = getNumbers();
+        }
 
     }
 
@@ -96,12 +111,8 @@ public class LotterySystem {
         return false;
     }
 
-    public static void pickNumbers() {
-        System.out.println("You will now pick six lottery numbers that range from 1-49");
-
-    }
-
-    public static Integer[] getNumbers(Integer[] lottery) {
+    public static Integer[] getNumbers() {
+        Integer[] lottery = new Integer[6];
         Scanner input = new Scanner(System.in);
 
         for (int index = 0; index < 6; ++index) {
@@ -120,7 +131,6 @@ public class LotterySystem {
                 }else {
                     invalidInput = false;
                 }
-
             }
 
             lottery[index] = choice;
@@ -130,6 +140,18 @@ public class LotterySystem {
 
         return lottery;
 
+    }
+
+    public static Integer[] generateLotteryNumbers (){
+        Integer[] lottery = new Integer[6];
+        Random random = new Random();
+
+        for (int i = 0; i < 6; ++i) {
+            int pick = random.nextInt(49) + 1;
+            lottery[i] = pick;
+        }
+
+        return lottery;
     }
 
 }
