@@ -15,49 +15,69 @@ public class LotterySystem {
         }
 
         Integer[] ticket = new Integer[6];
+        Integer[] lottery = new Integer[6];
+        int correctAns = 0;
+        boolean keepPlaying = true;
 
-        System.out.println("It's time to start the lottery! \nDid you want to use a lucky dip to pick your numbers? (y/n)");
+
+        System.out.println("It's time to start the lottery!");
+
+        printMenu();
 
         Scanner input = new Scanner(System.in);
-        String doLuckyDip = input.nextLine();
+        int menuOpt = input.nextInt();
 
-        while (!(doLuckyDip.equalsIgnoreCase("y") || doLuckyDip.equalsIgnoreCase("n"))) {
-            System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
-            doLuckyDip = input.nextLine();
-        }
+        while (keepPlaying) {
+            if (menuOpt == 1) {
+                System.out.println("Pick six lottery numbers that range from 1-49");
+                ticket = getNumbers();
 
-        if (doLuckyDip.equalsIgnoreCase("y")) {
-            ticket = generateComputerNumbers();
-        }else if (doLuckyDip.equalsIgnoreCase("n")){
-            System.out.println("Pick six lottery numbers that range from 1-49");
+                System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+                menuOpt = input.nextInt();
 
-            ticket = getNumbers();
-        }
+            } else if (menuOpt == 2) {
+                ticket = generateComputerNumbers();
 
-        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(lottery));
-        System.out.println("Are your ready to run the lottery? (y/n)");
-        String ready = input.nextLine();
+                System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+                menuOpt = input.nextInt();
 
-        while (!(ready.equalsIgnoreCase("y") || ready.equalsIgnoreCase("n"))){
-            System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
-            ready = input.nextLine();
-        }
+            } else if (menuOpt == 3) {
+                System.out.println("Calculating...");
 
-        System.out.println("Calculating...");
+                lottery = generateComputerNumbers();
 
-        Integer[] lottery = generateComputerNumbers();
+                System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
 
-        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+                for (int i = 0; i < 6; i++) {
+                    if (lottery[i].equals(ticket[i])) {
+                        correctAns += 1;
+                    }
+                }
+                menuOpt = input.nextInt();
 
-        int correctAns = 0;
-        for (int i = 0; i < 6; i ++) {
-            if (lottery[i].equals(ticket[i])) {
-                ++correctAns;
+            } else if (menuOpt == 4) {
+                System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
+                System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+
+                if (correctAns == 6) {
+                    System.out.println("Congrats! You won jackpot!");
+                } else if (correctAns == 5) {
+                    System.out.println("Congrats! You won £8.");
+                } else if (correctAns == 4) {
+                    System.out.println("Congrats! You won £4.");
+                } else if (correctAns == 3) {
+                    System.out.println("Congrats! You won £2.");
+                } else if (correctAns == 2) {
+                    System.out.println("Congrats! You won £1.");
+                } else if (correctAns < 1) {
+                    System.out.println("Sorry :( You didn't win anything.");
+                }
+
+
+                keepPlaying = false;
             }
+
         }
-
-        System.out.println("Did you want to see how much you won? (y/n");
-
 
     }
 
@@ -134,6 +154,16 @@ public class LotterySystem {
         }
 
         return false;
+    }
+
+    public static void printMenu (){
+        System.out.println("""
+                *LOTTERY MENU*
+                1. Manually pick your numbers
+                2. Lucky dip
+                3. Run the lottery
+                4. Check your ticket
+                """);
     }
 
     public static Integer[] getNumbers() {
