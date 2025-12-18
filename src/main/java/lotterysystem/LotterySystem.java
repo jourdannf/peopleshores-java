@@ -16,7 +16,7 @@ public class LotterySystem {
 
         Integer[] lottery = new Integer[6];
 
-        System.out.println("It's time to start the lottery!\n Did you want to use a lucky dip to pick your numbers? (y/n)");
+        System.out.println("It's time to start the lottery! \nDid you want to use a lucky dip to pick your numbers? (y/n)");
 
         Scanner input = new Scanner(System.in);
         String doLuckyDip = input.nextLine();
@@ -33,6 +33,8 @@ public class LotterySystem {
 
             lottery = getNumbers();
         }
+
+        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(lottery));
 
     }
 
@@ -148,6 +150,9 @@ public class LotterySystem {
 
         for (int i = 0; i < 6; ++i) {
             int pick = random.nextInt(49) + 1;
+            while (Arrays.asList(lottery).contains(pick)) {
+                pick = random.nextInt(49) + 1;
+            }
             lottery[i] = pick;
         }
 
