@@ -47,6 +47,8 @@ public class LotterySystem {
 
         Integer[] lottery = generateComputerNumbers();
 
+        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+
         int correctAns = 0;
         for (int i = 0; i < 6; i ++) {
             if (lottery[i].equals(ticket[i])) {
@@ -181,7 +183,16 @@ public class LotterySystem {
     }
 
     public static String binaryQuestionValidation (String question) {
+        System.out.println(question);
+        Scanner input = new Scanner(System.in);
 
+        String response = input.nextLine();
+        while (!(response.equalsIgnoreCase("y") || response.equalsIgnoreCase("n"))){
+            System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
+            response = input.nextLine();
+        }
+
+        return response;
     }
 
 }
