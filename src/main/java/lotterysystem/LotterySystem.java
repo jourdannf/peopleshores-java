@@ -103,11 +103,12 @@ public class LotterySystem {
 
     public static Integer[] getNumbers(Integer[] lottery) {
         Scanner input = new Scanner(System.in);
-        boolean invalidInput = true;
 
-        for (int index = 0; index < 7; ++index) {
-            System.out.println("Choose your " + (index + 1) + "number: " );
+        for (int index = 0; index < 6; ++index) {
+            System.out.println("Choose your number for slot " + (index + 1) + ": " );
             int choice = input.nextInt();
+
+            boolean invalidInput = true;
 
             while (invalidInput) {
                 if (choice < 1 || choice > 49) {
