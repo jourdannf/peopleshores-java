@@ -8,78 +8,103 @@ record User (String name, int bdayMonth, int bdayDay, int bdayYr) {};
 
 public class LotterySystem {
     public static void main(String[] args) {
-        User player = getUserInfo();
 
-        while(ageIsWrong(player)) {
-            player = getUserInfo();
-        }
+        boolean runGame = true;
 
-        Integer[] ticket = new Integer[6];
-        Integer[] lottery = new Integer[6];
-        int correctAns = 0;
-        boolean keepPlaying = true;
+        while (runGame) {
+            User player = getUserInfo();
 
-
-        System.out.println("It's time to start the lottery!");
-
-        printMenu();
-
-        Scanner input = new Scanner(System.in);
-        int menuOpt = input.nextInt();
-
-        while (keepPlaying) {
-            if (menuOpt == 1) {
-                System.out.println("Pick six lottery numbers that range from 1-49");
-                ticket = getNumbers();
-
-                System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
-                menuOpt = input.nextInt();
-
-            } else if (menuOpt == 2) {
-                ticket = generateComputerNumbers();
-
-                System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
-                menuOpt = input.nextInt();
-
-            } else if (menuOpt == 3) {
-                System.out.println("Calculating...");
-
-                lottery = generateComputerNumbers();
-
-                System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
-
-                for (int i = 0; i < 6; i++) {
-                    if (lottery[i].equals(ticket[i])) {
-                        correctAns += 1;
-                    }
-                }
-                menuOpt = input.nextInt();
-
-            } else if (menuOpt == 4) {
-                System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
-                System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
-
-                if (correctAns == 6) {
-                    System.out.println("Congrats! You won jackpot!");
-                } else if (correctAns == 5) {
-                    System.out.println("Congrats! You won £8.");
-                } else if (correctAns == 4) {
-                    System.out.println("Congrats! You won £4.");
-                } else if (correctAns == 3) {
-                    System.out.println("Congrats! You won £2.");
-                } else if (correctAns == 2) {
-                    System.out.println("Congrats! You won £1.");
-                } else if (correctAns < 1) {
-                    System.out.println("Sorry :( You didn't win anything.");
-                }
-
-
-                keepPlaying = false;
+            while (ageIsWrong(player)) {
+                player = getUserInfo();
             }
 
-        }
+            Integer[] ticket = new Integer[6];
+            Integer[] lottery = new Integer[6];
+            int correctAns = 0;
+            boolean keepPlaying = true;
 
+            System.out.println(Arrays.toString(ticket));
+
+
+            System.out.println("It's time to start the lottery!");
+
+            while (keepPlaying) {
+                printMenu();
+
+                Scanner input = new Scanner(System.in);
+                int menuOpt = input.nextInt();
+
+                if (menuOpt == 1) {
+
+
+                    System.out.println("Pick six lottery numbers that range from 1-49");
+                    ticket = getNumbers();
+
+                    System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+
+
+                } else if (menuOpt == 2) {
+                    ticket = generateComputerNumbers();
+
+                    System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+
+
+                } else if (menuOpt == 3) {
+                    System.out.println("Calculating...");
+
+                    lottery = generateComputerNumbers();
+
+                    System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+
+                    for (int i = 0; i < 6; i++) {
+                        if (lottery[i].equals(ticket[i])) {
+                            correctAns += 1;
+                        }
+                    }
+
+
+                } else if (menuOpt == 4) {
+                    System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
+                    System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+
+                    if (correctAns == 6) {
+                        System.out.println("Congrats! You won jackpot!");
+                    } else if (correctAns == 5) {
+                        System.out.println("Congrats! You won £8.");
+                    } else if (correctAns == 4) {
+                        System.out.println("Congrats! You won £4.");
+                    } else if (correctAns == 3) {
+                        System.out.println("Congrats! You won £2.");
+                    } else if (correctAns == 2) {
+                        System.out.println("Congrats! You won £1.");
+                    } else if (correctAns < 1) {
+                        System.out.println("Sorry :( You didn't win anything.");
+                    }
+
+                    keepPlaying = false;
+
+                }
+
+            }
+
+            System.out.println("Did you want to restart the game again? (y/n)");
+
+            Scanner input = new Scanner(System.in);
+            String response = input.nextLine();
+
+            while (!(response.equalsIgnoreCase("y") || response.equalsIgnoreCase("n"))) {
+                System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
+                response = input.nextLine();
+            }
+
+            if (response.equalsIgnoreCase("n")) {
+                runGame = false;
+            }
+        }
     }
+
+
+
 
     static User getUserInfo() {
         boolean monthCheck = true;
@@ -217,7 +242,7 @@ public class LotterySystem {
         Scanner input = new Scanner(System.in);
 
         String response = input.nextLine();
-        while (!(response.equalsIgnoreCase("y") || response.equalsIgnoreCase("n"))){
+        while (!(response.equalsIgnoreCase("y") || response.equalsIgnoreCase("n"))) {
             System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
             response = input.nextLine();
         }
