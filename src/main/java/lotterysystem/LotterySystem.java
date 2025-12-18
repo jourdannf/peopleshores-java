@@ -14,7 +14,7 @@ public class LotterySystem {
             player = getUserInfo();
         }
 
-        Integer[] lottery = new Integer[6];
+        Integer[] ticket = new Integer[6];
 
         System.out.println("It's time to start the lottery! \nDid you want to use a lucky dip to pick your numbers? (y/n)");
 
@@ -27,14 +27,35 @@ public class LotterySystem {
         }
 
         if (doLuckyDip.equalsIgnoreCase("y")) {
-            lottery = generateLotteryNumbers();
+            ticket = generateComputerNumbers();
         }else if (doLuckyDip.equalsIgnoreCase("n")){
             System.out.println("Pick six lottery numbers that range from 1-49");
 
-            lottery = getNumbers();
+            ticket = getNumbers();
         }
 
         System.out.println("Ok, so your lottery numbers are " + Arrays.toString(lottery));
+        System.out.println("Are your ready to run the lottery? (y/n)");
+        String ready = input.nextLine();
+
+        while (!(ready.equalsIgnoreCase("y") || ready.equalsIgnoreCase("n"))){
+            System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
+            ready = input.nextLine();
+        }
+
+        System.out.println("Calculating...");
+
+        Integer[] lottery = generateComputerNumbers();
+
+        int correctAns = 0;
+        for (int i = 0; i < 6; i ++) {
+            if (lottery[i].equals(ticket[i])) {
+                ++correctAns;
+            }
+        }
+
+        System.out.println("Did you want to see how much you won? (y/n");
+
 
     }
 
@@ -114,7 +135,7 @@ public class LotterySystem {
     }
 
     public static Integer[] getNumbers() {
-        Integer[] lottery = new Integer[6];
+        Integer[] numbers = new Integer[6];
         Scanner input = new Scanner(System.in);
 
         for (int index = 0; index < 6; ++index) {
@@ -127,7 +148,7 @@ public class LotterySystem {
                 if (choice < 1 || choice > 49) {
                     System.out.println("Invalid input. Please pick a number in between 1-49.");
                     choice = input.nextInt();
-                }else if (Arrays.asList(lottery).contains(choice)) {
+                }else if (Arrays.asList(numbers).contains(choice)) {
                     System.out.println("Invalid input. Please pick a number you haven't chosen already.");
                     choice = input.nextInt();
                 }else {
@@ -135,28 +156,32 @@ public class LotterySystem {
                 }
             }
 
-            lottery[index] = choice;
+            numbers[index] = choice;
         }
 
 
 
-        return lottery;
+        return numbers;
 
     }
 
-    public static Integer[] generateLotteryNumbers (){
-        Integer[] lottery = new Integer[6];
+    public static Integer[] generateComputerNumbers (){
+        Integer[] numbers = new Integer[6];
         Random random = new Random();
 
         for (int i = 0; i < 6; ++i) {
             int pick = random.nextInt(49) + 1;
-            while (Arrays.asList(lottery).contains(pick)) {
+            while (Arrays.asList(numbers).contains(pick)) {
                 pick = random.nextInt(49) + 1;
             }
-            lottery[i] = pick;
+            numbers[i] = pick;
         }
 
-        return lottery;
+        return numbers;
+    }
+
+    public static String binaryQuestionValidation (String question) {
+
     }
 
 }
