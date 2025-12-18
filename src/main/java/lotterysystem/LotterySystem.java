@@ -17,8 +17,9 @@ public class LotterySystem {
                 player = getUserInfo();
             }
 
-            Integer[] ticket = new Integer[6];
-            Integer[] lottery = new Integer[6];
+            int numbersDrawn = 6;
+            Integer[] ticket = new Integer[numbersDrawn];
+            Integer[] lottery = new Integer[numbersDrawn];
             int correctAns = 0;
             boolean keepPlaying = true;
             boolean generatedNumbers = false;
@@ -26,6 +27,7 @@ public class LotterySystem {
             int min = 0;
             int max = 0;
             int[] winningAmount = {1,2,4,8};
+
 
 
             System.out.println("It's time to start the lottery!");
@@ -45,8 +47,8 @@ public class LotterySystem {
                         System.out.println("Please pick a maximum you want to end your range at: ");
                         max = input.nextInt();
 
-                        while (max - min < 6) {
-                            System.out.println("The range between the minimum and maximum must be at least 6. Please try again.");
+                        while (max - min < numbersDrawn) {
+                            System.out.println("The range between the minimum and maximum must be at least "+ numbersDrawn +". Please try again.");
                             System.out.println("Please pick a minimum you want to start your range at: ");
                             min = input.nextInt();
 
@@ -55,7 +57,7 @@ public class LotterySystem {
                         }
 
                         System.out.println("Pick six lottery numbers that range from " + min + "-" + max);
-                        ticket = getNumbers(min, max);
+                        ticket = getNumbers(min, max, numbersDrawn);
                         generatedNumbers = true;
 
                         System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
@@ -71,7 +73,7 @@ public class LotterySystem {
                         System.out.println("Please pick a maximum you want to end your range at: ");
                         max = input.nextInt();
 
-                        ticket = generateComputerNumbers(min, max);
+                        ticket = generateComputerNumbers(min, max, numbersDrawn);
                         System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
                         generatedNumbers = true;
                     }else {
@@ -81,11 +83,11 @@ public class LotterySystem {
                     if (!lotteryDrawn && generatedNumbers) {
                         System.out.println("Calculating...");
 
-                        lottery = generateComputerNumbers(min, max);
+                        lottery = generateComputerNumbers(min, max, numbersDrawn);
 
                         System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
 
-                        for (int i = 0; i < 6; i++) {
+                        for (int i = 0; i < numbersDrawn; i++) {
                             if (lottery[i].equals(ticket[i])) {
                                 correctAns += 1;
                             }
@@ -103,9 +105,9 @@ public class LotterySystem {
                         System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
                         System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
 
-                        if (correctAns == 6) {
+                        if (correctAns == numbersDrawn) {
                             System.out.println("Congrats! You won jackpot!");
-                        } else if (correctAns == 5) {
+                        } else if (correctAns >= 5) {
                             System.out.println("Congrats! You won £"+ winningAmount[3] +".");
                         } else if (correctAns == 4) {
                             System.out.println("Congrats! You won £"+ winningAmount[2] +".");
@@ -113,7 +115,7 @@ public class LotterySystem {
                             System.out.println("Congrats! You won £"+ winningAmount[1] +".");
                         } else if (correctAns == 2) {
                             System.out.println("Congrats! You won £"+ winningAmount[0] +".");
-                        } else if (correctAns <= 1) {
+                        } else {
                             System.out.println("Sorry :( You didn't win anything.");
                         }
 
@@ -138,6 +140,14 @@ public class LotterySystem {
                                 winningAmount[i] = input.nextInt();
                             }
                         }
+                    }
+                }else if (menuOpt == 6) {
+                    System.out.println("How many numbers did you want to be drawn on the ticket.");
+                    numbersDrawn = input.nextInt();
+
+                    while (numbersDrawn < 5) {
+                        System.out.println("The amount of numbers that can be drawn can't be less than five. Please try again.");
+                        numbersDrawn = input.nextInt();
                     }
                 }
             }
@@ -243,14 +253,15 @@ public class LotterySystem {
                 3. Run the lottery
                 4. Check if you won
                 5. Change the lottery prizes
+                6. Change the amount of numbers drawn
                 """);
     }
 
-    public static Integer[] getNumbers(int min, int max) {
-        Integer[] numbers = new Integer[6];
+    public static Integer[] getNumbers(int min, int max, int numbersDrawn) {
+        Integer[] numbers = new Integer[numbersDrawn];
         Scanner input = new Scanner(System.in);
 
-        for (int index = 0; index < 6; ++index) {
+        for (int index = 0; index < numbersDrawn; ++index) {
             System.out.println("Choose your number for slot " + (index + 1) + ": " );
             int choice = input.nextInt();
 
@@ -277,11 +288,11 @@ public class LotterySystem {
 
     }
 
-    public static Integer[] generateComputerNumbers (int min, int max){
-        Integer[] numbers = new Integer[6];
+    public static Integer[] generateComputerNumbers (int min, int max, int numbersDrawn){
+        Integer[] numbers = new Integer[numbersDrawn];
         Random random = new Random();
 
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < numbersDrawn; ++i) {
             int pick = random.nextInt(max) + min;
             while (Arrays.asList(numbers).contains(pick)) {
                 pick = random.nextInt(max) + min;
