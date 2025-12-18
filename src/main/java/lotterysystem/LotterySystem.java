@@ -23,6 +23,8 @@ public class LotterySystem {
             boolean keepPlaying = true;
             boolean generatedNumbers = false;
             boolean lotteryDrawn = false;
+            int min = 0;
+            int max = 0;
 
             System.out.println("It's time to start the lottery!");
 
@@ -34,8 +36,24 @@ public class LotterySystem {
 
                 if (menuOpt == 1) {
                     if (!generatedNumbers) {
-                        System.out.println("Pick six lottery numbers that range from 1-49");
-                        ticket = getNumbers();
+                        System.out.println("Our lottery system allows for users to pick the range of numbers they want to pick from.");
+                        System.out.println("Please pick a minimum you want to start your range at: ");
+                        min = input.nextInt();
+
+                        System.out.println("Please pick a maximum you want to end your range at: ");
+                        max = input.nextInt();
+
+                        while (max - min < 6) {
+                            System.out.println("The range between the minimum and maximum must be at least 6. Please try again.");
+                            System.out.println("Please pick a minimum you want to start your range at: ");
+                            min = input.nextInt();
+
+                            System.out.println("Please pick a maximum you want to end your range at: ");
+                            max = input.nextInt();
+                        }
+
+                        System.out.println("Pick six lottery numbers that range from " + min + "-" + max);
+                        ticket = getNumbers(min, max);
                         generatedNumbers = true;
 
                         System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
@@ -44,17 +62,24 @@ public class LotterySystem {
                     }
                 } else if (menuOpt == 2) {
                     if (!generatedNumbers) {
-                        ticket = generateComputerNumbers();
+                        System.out.println("Our lottery system allows for users to pick the range of numbers they want to pick from.");
+                        System.out.println("Please pick a minimum you want to start your range at: ");
+                        min = input.nextInt();
+
+                        System.out.println("Please pick a maximum you want to end your range at: ");
+                        max = input.nextInt();
+
+                        ticket = generateComputerNumbers(min, max);
                         System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
                         generatedNumbers = true;
                     }else {
                         System.out.println("You've already picked your numbers for this lottery draw.");
                     }
                 } else if (menuOpt == 3) {
-                    if (!lotteryDrawn) {
+                    if (!lotteryDrawn && generatedNumbers) {
                         System.out.println("Calculating...");
 
-                        lottery = generateComputerNumbers();
+                        lottery = generateComputerNumbers(min, max);
 
                         System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
 
@@ -65,28 +90,37 @@ public class LotterySystem {
                         }
 
                         lotteryDrawn = true;
+                    }else if (!generatedNumbers) {
+                        System.out.println("You haven't drawn your numbers yet. Please pick your lottery tickets first.");
                     }else {
                         System.out.println("The lottery has already been run.");
+
                     }
                 } else if (menuOpt == 4) {
-                    System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
-                    System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+                    if (generatedNumbers && lotteryDrawn) {
+                        System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
+                        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
 
-                    if (correctAns == 6) {
-                        System.out.println("Congrats! You won jackpot!");
-                    } else if (correctAns == 5) {
-                        System.out.println("Congrats! You won £8.");
-                    } else if (correctAns == 4) {
-                        System.out.println("Congrats! You won £4.");
-                    } else if (correctAns == 3) {
-                        System.out.println("Congrats! You won £2.");
-                    } else if (correctAns == 2) {
-                        System.out.println("Congrats! You won £1.");
-                    } else if (correctAns < 1) {
-                        System.out.println("Sorry :( You didn't win anything.");
+                        if (correctAns == 6) {
+                            System.out.println("Congrats! You won jackpot!");
+                        } else if (correctAns == 5) {
+                            System.out.println("Congrats! You won £8.");
+                        } else if (correctAns == 4) {
+                            System.out.println("Congrats! You won £4.");
+                        } else if (correctAns == 3) {
+                            System.out.println("Congrats! You won £2.");
+                        } else if (correctAns == 2) {
+                            System.out.println("Congrats! You won £1.");
+                        } else if (correctAns <= 1) {
+                            System.out.println("Sorry :( You didn't win anything.");
+                        }
+
+                        keepPlaying = false;
+                    }else {
+                        System.out.println("You haven't drawn your numbers or run the lottery. Please do that first before you check if you've won.");
                     }
 
-                    keepPlaying = false;
+
                 }
             }
             System.out.println("Did you want to restart the game again? (y/n)");
@@ -189,11 +223,11 @@ public class LotterySystem {
                 1. Manually pick your numbers
                 2. Lucky dip
                 3. Run the lottery
-                4. Check your ticket
+                4. Check if you won
                 """);
     }
 
-    public static Integer[] getNumbers() {
+    public static Integer[] getNumbers(int min, int max) {
         Integer[] numbers = new Integer[6];
         Scanner input = new Scanner(System.in);
 
@@ -204,8 +238,8 @@ public class LotterySystem {
             boolean invalidInput = true;
 
             while (invalidInput) {
-                if (choice < 1 || choice > 49) {
-                    System.out.println("Invalid input. Please pick a number in between 1-49.");
+                if (choice < min || choice > max) {
+                    System.out.println("Invalid input. Please pick a number in between " + min + "-" + max);
                     choice = input.nextInt();
                 }else if (Arrays.asList(numbers).contains(choice)) {
                     System.out.println("Invalid input. Please pick a number you haven't chosen already.");
@@ -224,14 +258,14 @@ public class LotterySystem {
 
     }
 
-    public static Integer[] generateComputerNumbers (){
+    public static Integer[] generateComputerNumbers (int min, int max){
         Integer[] numbers = new Integer[6];
         Random random = new Random();
 
         for (int i = 0; i < 6; ++i) {
-            int pick = random.nextInt(49) + 1;
+            int pick = random.nextInt(max) + min;
             while (Arrays.asList(numbers).contains(pick)) {
-                pick = random.nextInt(49) + 1;
+                pick = random.nextInt(max) + min;
             }
             numbers[i] = pick;
         }
