@@ -40,8 +40,16 @@ public class LotterySystem {
                 Scanner input = new Scanner(System.in);
                 int menuOpt = input.nextInt();
 
-                if (menuOpt == 1) {
+                if (menuOpt == 1 || menuOpt == 2) {
                     if (!generatedNumbers) {
+                        System.out.println("How many numbers did you want to be drawn on the ticket."); // ask for numbersDrawn
+                        numbersDrawn = input.nextInt();
+
+                        while (numbersDrawn < 5) {
+                            System.out.println("The amount of numbers that can be drawn can't be less than five. Please try again.");
+                            numbersDrawn = input.nextInt();
+                        }
+
                         System.out.println("Our lottery system allows for users to pick the range of numbers they want to pick from.");
                         System.out.println("Please pick a minimum you want to start your range at: ");
                         min = input.nextInt();
@@ -61,36 +69,23 @@ public class LotterySystem {
                         bonusBall = askForBonusBall();
 
                         System.out.println("Pick " + numbersDrawn + "lottery numbers that range from " + min + "-" + max);
-                        ticket = getNumbers(min, max, numbersDrawn);
-                        ticketBonusBall = getBonusBall(min, max, "user");
+
+                        if (menuOpt == 1) {
+                            ticket = getNumbers(min, max, numbersDrawn);
+                            ticketBonusBall = bonusBall ? getBonusBall(min, max, "user") : null;
+                        }else {
+                            ticket = generateComputerNumbers(min, max, numbersDrawn, bonusBall);
+                            ticketBonusBall = bonusBall ? getBonusBall(min, max, "computer") : null;
+                        }
+
+                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket)
+                                + (bonusBall ? "\nAnd your bonus ball is " + ticketBonusBall : ""));
                         generatedNumbers = true;
 
-                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
                     }else {
                         System.out.println("You've already picked your numbers for this lottery draw.");
                     }
-                } else if (menuOpt == 2) {
-                    if (!generatedNumbers) {
-                        System.out.println("Our lottery system allows for users to pick the range of numbers they want to pick from.");
-                        System.out.println("Please pick a minimum you want to start your range at: ");
-                        min = input.nextInt();
-
-                        System.out.println("Please pick a maximum you want to end your range at: ");
-                        max = input.nextInt();
-
-                        bonusBall = askForBonusBall();
-
-                        ticket = generateComputerNumbers(min, max, numbersDrawn, bonusBall);
-
-                        ticketBonusBall = bonusBall ? getBonusBall(min, max, "computer") : null;
-
-                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket) +
-                                (bonusBall ? "\nAnd your bonus ball is " + ticketBonusBall : ""));
-                        generatedNumbers = true;
-                    }else {
-                        System.out.println("You've already picked your numbers for this lottery draw.");
-                    }
-                } else if (menuOpt == 3) {
+                }else if (menuOpt == 3) {
                     if (!lotteryDrawn && generatedNumbers) {
                         System.out.println("Calculating...");
 
@@ -285,7 +280,6 @@ public class LotterySystem {
                 3. Run the lottery
                 4. Check if you won
                 5. Change the lottery prizes
-                6. Change the amount of numbers drawn
                 """);
     }
 
