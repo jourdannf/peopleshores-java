@@ -27,8 +27,10 @@ public class LotterySystem {
             int min = 0;
             int max = 0;
             int[] winningAmount = {1,2,4,8};
-
-
+            int ticketBonusBall = 0;
+            int lotteryBonusBall = 0;
+            boolean bonusBall = false;
+            boolean wonBonusBall = false;
 
             System.out.println("It's time to start the lottery!");
 
@@ -47,8 +49,8 @@ public class LotterySystem {
                         System.out.println("Please pick a maximum you want to end your range at: ");
                         max = input.nextInt();
 
-                        while (max - min < numbersDrawn) {
-                            System.out.println("The range between the minimum and maximum must be at least "+ numbersDrawn +". Please try again.");
+                        while (max - min < numbersDrawn || min > max) {
+                            System.out.println("The range between the minimum and maximum must be at least "+ numbersDrawn +" and the minimum must be less than the maximum. Please try again.");
                             System.out.println("Please pick a minimum you want to start your range at: ");
                             min = input.nextInt();
 
@@ -56,8 +58,10 @@ public class LotterySystem {
                             max = input.nextInt();
                         }
 
-                        System.out.println("Pick six lottery numbers that range from " + min + "-" + max);
-                        ticket = getNumbers(min, max, numbersDrawn);
+                        bonusBall = askForBonusBall();
+
+                        System.out.println("Pick " + numbersDrawn + "lottery numbers that range from " + min + "-" + max);
+                        ticket = getNumbers(min, max, numbersDrawn, bonusBall, ticketBonusBall);
                         generatedNumbers = true;
 
                         System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
@@ -73,8 +77,14 @@ public class LotterySystem {
                         System.out.println("Please pick a maximum you want to end your range at: ");
                         max = input.nextInt();
 
-                        ticket = generateComputerNumbers(min, max, numbersDrawn);
-                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket));
+                        bonusBall = askForBonusBall();
+
+                        ticket = generateComputerNumbers(min, max, numbersDrawn, bonusBall, ticketBonusBall);
+
+                        ticketBonusBall = getBonusBall(bonusBall, min, max);
+
+                        System.out.println("Ok, so your lottery numbers are " + Arrays.toString(ticket) +
+                                (bonusBall ? "\nAnd your bonus ball is " + ticketBonusBall : ""));
                         generatedNumbers = true;
                     }else {
                         System.out.println("You've already picked your numbers for this lottery draw.");
@@ -83,15 +93,20 @@ public class LotterySystem {
                     if (!lotteryDrawn && generatedNumbers) {
                         System.out.println("Calculating...");
 
-                        lottery = generateComputerNumbers(min, max, numbersDrawn);
+                        lottery = generateComputerNumbers(min, max, numbersDrawn, bonusBall, lotteryBonusBall);
 
-                        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+                        lotteryBonusBall = getBonusBall(bonusBall, min, max);
+
+                        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery) +
+                                (bonusBall ? "\nAnd your bonus ball is " + lotteryBonusBall : ""));
 
                         for (int i = 0; i < numbersDrawn; i++) {
-                            if (lottery[i].equals(ticket[i])) {
+                            if (Arrays.asList(lottery).contains(ticket[i])) {
                                 correctAns += 1;
                             }
                         }
+
+                        wonBonusBall = (lotteryBonusBall == ticketBonusBall) || Arrays.asList(ticket).contains(lotteryBonusBall);
 
                         lotteryDrawn = true;
                     }else if (!generatedNumbers) {
@@ -101,14 +116,19 @@ public class LotterySystem {
 
                     }
                 } else if (menuOpt == 4) {
+
                     if (generatedNumbers && lotteryDrawn) {
-                        System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket));
-                        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery));
+                        System.out.println("Your lottery ticket numbers are: " + Arrays.toString(ticket) +
+                                (bonusBall ? "\nAnd your bonus ball is " + ticketBonusBall : ""));
+                        System.out.println("The winning lottery numbers are: " + Arrays.toString(lottery) +
+                                (bonusBall ? "\nAnd your bonus ball is " + lotteryBonusBall : ""));
+
+                        //bonus ball: if you get 5 or more correct + a bonus ball, there's a separate prize
 
                         if (correctAns == numbersDrawn) {
                             System.out.println("Congrats! You won jackpot!");
                         } else if (correctAns >= 5) {
-                            System.out.println("Congrats! You won £"+ winningAmount[3] +".");
+                            System.out.println("Congrats! You won £"+ (winningAmount[3] + (wonBonusBall ? 50 : 0)) +".");
                         } else if (correctAns == 4) {
                             System.out.println("Congrats! You won £"+ winningAmount[2] +".");
                         } else if (correctAns == 3) {
@@ -211,7 +231,7 @@ public class LotterySystem {
         int year = input.nextInt();
 
         while (year < 1924 || year > 2024) {
-            System.out.println("Invalid input. Please enter your birth year in numerical format (YYYY): ");
+            System.out.println("This year does not register as a valid year. Please enter your birth year in numerical format (YYYY): ");
             year = input.nextInt();
         }
 
@@ -257,7 +277,7 @@ public class LotterySystem {
                 """);
     }
 
-    public static Integer[] getNumbers(int min, int max, int numbersDrawn) {
+    public static Integer[] getNumbers(int min, int max, int numbersDrawn, boolean bonusBall, int ticketBonusBall) {
         Integer[] numbers = new Integer[numbersDrawn];
         Scanner input = new Scanner(System.in);
 
@@ -279,16 +299,25 @@ public class LotterySystem {
                 }
             }
 
+            if (bonusBall) {
+                System.out.println("The bonus ball can be any number between " + min + "and " + max + " (reapeats allowed)."
+                        + "\nChoose your number for the bonus ball: ");
+                ticketBonusBall = input.nextInt();
+
+                while (ticketBonusBall < min || ticketBonusBall > max ) {
+                    System.out.println("Invalid input. Please pick a number in between " + min + "-" + max);
+                    ticketBonusBall = input.nextInt();
+                }
+            }
+
             numbers[index] = choice;
         }
-
-
 
         return numbers;
 
     }
 
-    public static Integer[] generateComputerNumbers (int min, int max, int numbersDrawn){
+    public static Integer[] generateComputerNumbers (int min, int max, int numbersDrawn, boolean bonusBall, int bonusBallType){
         Integer[] numbers = new Integer[numbersDrawn];
         Random random = new Random();
 
@@ -303,6 +332,12 @@ public class LotterySystem {
         return numbers;
     }
 
+    public static int getBonusBall (boolean bonusBall, int min, int max) {
+        Random random = new Random();
+
+        return bonusBall ? random.nextInt(max) + min: 0;
+    }
+
     public static String binaryQuestionValidation (String question) {
         System.out.println(question);
         Scanner input = new Scanner(System.in);
@@ -314,6 +349,21 @@ public class LotterySystem {
         }
 
         return response;
+    }
+
+    public static boolean askForBonusBall() {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Did you want to add a bonus ball to your draw? (y/n)");
+        String addBonusBall = input.nextLine();
+
+        while (!(addBonusBall.equalsIgnoreCase("y") || addBonusBall.equalsIgnoreCase("n"))) {
+            System.out.println("Invalid input. Please enter \"y\" for yes or \"n\" for no: ");
+
+            addBonusBall = input.nextLine();
+        }
+
+        return addBonusBall.equalsIgnoreCase("y");
     }
 
 }
