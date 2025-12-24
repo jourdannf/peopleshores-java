@@ -1,5 +1,6 @@
 package lotterysystem;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
@@ -329,17 +330,19 @@ public class LotterySystem {
     static boolean ageIsWrong(User player) {
         boolean ageCheck = false;
 
+        LocalDate date = LocalDate.now();
+
         while (!ageCheck) {
-            int potentialAge = 2024 - player.bdayYr();
+            int potentialAge = date.getYear() - player.bdayYr();
 
             if (potentialAge < 18 || potentialAge > 100) {
                 System.out.println("You do not meet the age requirements for this game. Please try again.");
                 return true;
             }else if (potentialAge == 18) {
-                if (player.bdayMonth() == 6 && player.bdayDay() > 10) {
+                if (player.bdayMonth() == date.getMonthValue() && player.bdayDay() > date.getDayOfMonth()) {
                     System.out.println("You do not meet the age requirements for this game. Please try again.");
                     return true;
-                }else if (player.bdayMonth() > 6) {
+                }else if (player.bdayMonth() > date.getMonthValue()) {
                     System.out.println("You do not meet the age requirements for this game. Please try again.");
                     return true;
                 }else {
