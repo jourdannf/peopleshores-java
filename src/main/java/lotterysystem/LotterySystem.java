@@ -10,6 +10,9 @@ record Ticket (User player, Integer[] ticket, boolean usedBonusBall, Integer bon
 record UserPrize (User player, int prizeAmt){};
 
 public class LotterySystem {
+    static int numbersDrawn = 6;
+    static int[] winningAmt = {1,2,4,8};
+
     public static void main(String[] args) {
         boolean runGame = true;
         Ticket[] tickets = new Ticket[500];
@@ -26,16 +29,14 @@ public class LotterySystem {
             players[playersCount] = currentPlayer;
             ++playersCount;
 
-            int numbersDrawn = 6;
-            Integer[] ticket = new Integer[numbersDrawn];
+            Integer[] ticket;
             Integer[] lottery = new Integer[numbersDrawn];
             int correctAns = 0;
             boolean keepPlaying = true;
             boolean generatedNumbers = false;
             boolean lotteryDrawn = false;
-            int min = 0;
-            int max = 0;
-            int[] winningAmount = {1,2,4,8};
+            int min = 1;
+            int max = 49;
             Integer ticketBonusBall = null;
             Integer lotteryBonusBall = null;
             boolean bonusBall = false;
@@ -125,10 +126,10 @@ public class LotterySystem {
                     System.out.println("Pick " + numbersDrawn + "lottery numbers that range from " + min + "-" + max);
 
                     if (menuOpt == 1) {
-                        ticket = getNumbers(min, max, numbersDrawn);
+                        ticket = getNumbers(min, max);
                         ticketBonusBall = bonusBall ? getBonusBall(min, max, "user") : null;
                     }else {
-                        ticket = generateComputerNumbers(min, max, numbersDrawn, bonusBall);
+                        ticket = generateComputerNumbers(min, max, bonusBall);
                         ticketBonusBall = bonusBall ? getBonusBall(min, max, "computer") : null;
                     }
 
@@ -144,7 +145,7 @@ public class LotterySystem {
                     if (!lotteryDrawn && generatedNumbers) {
                         System.out.println("Calculating...");
 
-                        lottery = generateComputerNumbers(min, max, numbersDrawn, bonusBall);
+                        lottery = generateComputerNumbers(min, max, bonusBall);
 
                         lotteryBonusBall = bonusBall ? getBonusBall(min, max, "computer") : null;
 
@@ -155,7 +156,7 @@ public class LotterySystem {
 
                         for (int i = 0; i < playersCount; i ++) {
                             //calculate correctAns
-                            int prize = prizeForPlayer(players[i], tickets, ticketIndex, lottery, lotteryBonusBall, winningAmount, numbersDrawn);
+                            int prize = prizeForPlayer(players[i], tickets, ticketIndex, lottery, lotteryBonusBall);
                             userPrizes[i] = new UserPrize(players[i], prize);
                         }
 
@@ -239,12 +240,12 @@ public class LotterySystem {
                         for (int i = 0; i < 4; ++i) {
                             System.out.println("How much did you want to win if you get " + (i + 2) + " numbers right?");
 
-                            winningAmount[i] = input.nextInt();
+                            winningAmt[i] = input.nextInt();
 
-                            while (i != 0 && winningAmount[i] < winningAmount[i-1]) {
+                            while (i != 0 && winningAmt[i] < winningAmt[i-1]) {
                                 System.out.println("The amount you want to win if you get " + (i+2) + "correct must be greater than" +
                                         " the amount you receive if you get " + (i+1) + " correct. Please try again.");
-                                winningAmount[i] = input.nextInt();
+                                winningAmt[i] = input.nextInt();
                             }
                         }
                     }
@@ -368,7 +369,7 @@ public class LotterySystem {
                 """);
     }
 
-    public static Integer[] getNumbers(int min, int max, int numbersDrawn) {
+    public static Integer[] getNumbers(int min, int max) {
         Integer[] numbers = new Integer[numbersDrawn];
         Scanner input = new Scanner(System.in);
 
@@ -397,7 +398,7 @@ public class LotterySystem {
 
     }
 
-    public static Integer[] generateComputerNumbers (int min, int max, int numbersDrawn, boolean bonusBall){
+    public static Integer[] generateComputerNumbers (int min, int max, boolean bonusBall){
         Integer[] numbers = new Integer[numbersDrawn];
         Random random = new Random();
 
@@ -436,19 +437,6 @@ public class LotterySystem {
         return value;
     }
 
-    public static String binaryQuestionValidation (String question) {
-        System.out.println(question);
-        Scanner input = new Scanner(System.in);
-
-        String response = input.nextLine();
-        while (!(response.equalsIgnoreCase("y") || response.equalsIgnoreCase("n"))) {
-            System.out.println("Invalid input. Please enter a \"y\" for yes or \"n\" for no. ");
-            response = input.nextLine();
-        }
-
-        return response;
-    }
-
     public static boolean askForBonusBall() {
         Scanner input = new Scanner(System.in);
 
@@ -476,7 +464,7 @@ public class LotterySystem {
     //a function that tallies together the prize for a specific player
     //returns -1 if player gets jackpot; otherwise returns prize total for player
     static int prizeForPlayer(User player, Ticket[] tickets, int ticketCount, Integer[] lottery,
-                              Integer lotteryBonusBall, int[] winningAmt, int numbersDrawn) {
+                              Integer lotteryBonusBall) {
         int prize = 0;
 
         //find all the tickets that belong to that player
@@ -504,7 +492,7 @@ public class LotterySystem {
                     prize += winningAmt[3];
 
                     if (ticket.usedBonusBall()) {
-                        prize += (Arrays.asList(lottery).contains(ticket.bonusBall()) || lotteryBonusBall == ticket.bonusBall()) ? 50 : 0;
+                        prize += (Arrays.asList(lottery).contains(ticket.bonusBall()) || lotteryBonusBall.equals(ticket.bonusBall())) ? 50 : 0;
                     }
 
                 }else {
