@@ -1,0 +1,16 @@
+1. hat, jacket, hand cream, laptop, monitor, notebook, pen, headphones, water bottle
+hat
+- state: color (public), in use (public), material (public)
+- operations: put on, take off (public), who's wearing it (public), who owns it (private)
+
+laptop:
+- state: material (public), color (public), hardware (private), password (private), plugged in (public)
+- operations: turn on (public), turn off (public), check credentials (private)
+
+2. color of the hat, thinking, walking to the bathroom
+
+3. clothes: hat and jacket; electronics: laptop, monitor, headphones; stationary: notebook and pen; cosmetics: hand cream; drink: water bottle
+re-classifying: tools: laptop, headphones, notebook, pen, monitor; personal items: hand cream, hat, jacket, water bottle
+
+4. attributes: material, items inside of it, amount of cash
+methods: sort cards, push something inside, take something out
