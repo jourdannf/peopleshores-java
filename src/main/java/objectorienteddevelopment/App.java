@@ -20,6 +20,8 @@ public class App {
 
         Product.printItems(products);
         Product.printItemsTotals(products);
+        Product.changePrice(products[0], 2.00);
+        Product.printItems(products);
 
     }
 
@@ -50,7 +52,9 @@ class Product {
     }
 
     static void printItems(Product[] products) {
-        System.out.println(Arrays.toString(products));
+        for (Product p : products) {
+            System.out.println("Product: " + p.name + " for $" + String.format("%.2f", p.price) + " each and we have " + p.quantity + " available.");
+        }
     }
 
     static void printItemsTotals(Product[] products) {
@@ -61,5 +65,9 @@ class Product {
         }
 
         System.out.println("Total of all products: " + total);
+    }
+
+    static void changePrice(Product p, double newPrice) {
+        p.price = newPrice;
     }
 }
