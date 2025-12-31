@@ -41,11 +41,11 @@ public class App {
 }
 
 class Product {
-    String name;
-    Double price;
-    int quantity;
+    private String name;
+    private double price;
+    private int quantity;
 
-    Product(String name, Double price, int quantity) {
+    public Product(String name, Double price, int quantity) {
         this.name = name;
         this.price = price;
         this.quantity = quantity;
