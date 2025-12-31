@@ -109,14 +109,25 @@ class Trader {
   }
 }
 
-class TradeTest {
+//class TradeTest {
+//
+//    public static void main(String[] args) {
+//        Trade t = new Trade("T1", "APPL", 500, 2.46);
+//
+//        t.setPrice(-1.2);
+//        t.setPrice(2.69);
+//    }
+//}
 
+class TraderTest {
     public static void main(String[] args) {
-        Trade t = new Trade("T1", "APPL", 500, 2.46);
+        Trader trader = new Trader("Jourdann");
+        Trade t1 = new Trade("T1", "APPL", 3, 1.25);
+        Trade t2 = new Trade("T2", "SMSNG", 10, 2.00);
 
-        t.setPrice(-1.2);
-        t.setPrice(2.69);
+        trader.addTrade(t1);
+        System.out.println("Value is: " + trader.getAccount().getValue());
+        trader.addTrade(t2);
+        System.out.println("Value is " + trader.getAccount().getValue());
     }
 }
-
-
