@@ -4,6 +4,35 @@ public class Trade {
     private String id;
     private String symbol;
     private int quantity;
+
+    public double getPrice() {
+        return price;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
+
+    public void setSymbol(String symbol) {
+        this.symbol = symbol;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
     private double price;
 
     public Trade(String id, String symbol, int quantity, double price) {
@@ -38,6 +67,48 @@ public class Trade {
 
 }
 
+class Account {
+    private double value;
+
+    void setValue(Trade t) {
+        value += t.getPrice() * t.getQuantity();
+    }
+
+    double getValue(){
+        return value;
+    }
+}
+
+class Trader {
+  private String name;
+  private Account account;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Account getAccount() {
+        return account;
+    }
+
+    public void setAccount(Account account) {
+        this.account = account;
+    }
+
+    public Trader (String name) {
+      this.name = name;
+      this.account = new Account();
+  }
+
+  void addTrade(Trade t) {
+      account.setValue(t);
+  }
+}
+
 class TradeTest {
 
     public static void main(String[] args) {
@@ -47,3 +118,5 @@ class TradeTest {
         t.setPrice(2.69);
     }
 }
+
+
