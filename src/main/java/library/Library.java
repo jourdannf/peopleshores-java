@@ -6,6 +6,8 @@ public class Library {
     private static Book[] books;
     private static Patron currentPatron;
     private static Patron[] allPatrons = new Patron[1000];
+    private static int patronIdx = 0;
+    private static boolean keepAsking = true;
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -14,49 +16,68 @@ public class Library {
 
         System.out.println("Welcome to Our Library!");
 
-        System.out.println("""
-                Available Actions: register, borrow, return, search, switch patron
+        while (keepAsking) {
+            System.out.println("""
+                Available Actions: register, borrow, return, search, set active patron
                 Please enter your action:""");
 
 
-        String action = input.nextLine();
-        String target;
+            String action = input.nextLine();
+            String target;
+            String name;
 
-        switch (action) {
-            case "borrow":
-                System.out.println("Which book did you want to borrow? ");
-                target = input.nextLine();
+            switch (action) {
+                case "borrow":
+                    System.out.println("Which book did you want to borrow? ");
+                    target = input.nextLine();
 
-                handleExchange(target, action);
+                    handleExchange(target, action);
 
-                break;
-            case "return":
-                System.out.println("Which book did you want to return? ");
-                target = input.nextLine();
+                    break;
+                case "return":
+                    System.out.println("Which book did you want to return? ");
+                    target = input.nextLine();
 
-                handleExchange(target, action);
+                    handleExchange(target, action);
 
-                break;
-            case "search":
-                System.out.println("Enter the title of the book you're looking for: ");
-                target = input.nextLine();
-                Book result = searchForBook(target);
+                    break;
+                case "search":
+                    System.out.println("Enter the title of the book you're looking for: ");
+                    target = input.nextLine();
+                    Book result = searchForBook(target);
 
-                if (result != null) {
-                    System.out.println(result);
-                }else {
-                    System.out.println("Book not found! Try searching for a different book. ");
-                }
-                break;
-            case "register":
-                System.out.println("Enter the name of the new patron: ");
-                String name = input.nextLine();
-                registerUser(name);
-            case "set active patron":
+                    if (result != null) {
+                        System.out.println(result);
+                    }else {
+                        System.out.println("Book not found! Try searching for a different book. ");
+                    }
+                    break;
+                case "register":
+                    System.out.println("Enter the name of the new patron: ");
+                    name = input.nextLine();
+                    registerPatron(name);
+                    break;
+                case "set active patron":
+                    System.out.println("Who's the current patron that you're attending to? ");
+                    name = input.nextLine();
+                    Patron p = searchForPatron(name);
 
-            default:
-                break;
+                    if (p != null) {
+                        setCurrentPatron(p);
+                        System.out.println("Okay, the current patron you're attending to is: " + currentPatron.getName());
+                    }else {
+                        System.out.println("That patron is not in our system. Please try registering them. ");
+                    }
+                    break;
+                case "exit":
+                    keepAsking = false;
+                    break;
+                default:
+                    break;
+            }
         }
+
+
 
     }
 
@@ -114,10 +135,25 @@ public class Library {
         }
     }
 
-    public static void registerUser(String name) {
-        Patron newUser = new Patron(name);
+    public static void registerPatron(String name) {
+        allPatrons[patronIdx] = new Patron(name);
 
-        System.out.println("Okay, " + currentPatron.getName() + ", you've been registered.");
+        System.out.println("Okay, " + name + ", you've been registered.");
+        ++patronIdx;
+    }
+
+    public static Patron searchForPatron(String name) {
+        for (Patron p : allPatrons) {
+            if (p == null) {
+                break;
+            }
+
+            if (p.getName().equalsIgnoreCase(name)) {
+                return p;
+            }
+        }
+
+        return null;
     }
 
     public static Patron getCurrentPatron() {
@@ -135,4 +171,6 @@ public class Library {
     public static void setAllPatrons(Patron[] allPatrons) {
         Library.allPatrons = allPatrons;
     }
+
+
 }
