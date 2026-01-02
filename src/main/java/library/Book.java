@@ -4,6 +4,7 @@ public class Book {
     private String title;
     private String author;
     private String isbn;
+    private boolean available = true;
 
     Book(String title, String author, String isbn) {
         this.title = title;
@@ -33,6 +34,14 @@ public class Book {
 
     public void setIsbn(String isbn) {
         this.isbn = isbn;
+    }
+
+    public boolean getAvailable() {
+        return available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 
     @Override

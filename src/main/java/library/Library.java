@@ -3,18 +3,15 @@ package library;
 import java.util.Scanner;
 
 public class Library {
-    Book [] books;
-
-    Library() {
-        books = seedData();
-    };
+    private static Book[] books;
 
     public static void main(String[] args) {
+        books = seedData();
+
         System.out.println("Welcome to Our Library!");
         System.out.println("""
                 Available Actions: borrow, return, search
-                Please enter your action:
-                """);
+                Please enter your action:""");
 
         Scanner input = new Scanner(System.in);
 
@@ -22,11 +19,20 @@ public class Library {
 
         switch (action) {
             case "borrow":
+
                 break;
             case "return":
                 break;
             case "search":
+                System.out.println("Enter the title of the book you're looking for: ");
+                String target = input.nextLine();
+                Book result = searchForBook(target);
 
+                if (result != null) {
+                    System.out.println(result);
+                }else {
+                    System.out.println("Book not found! Try searching for a different book. ");
+                }
                 break;
             default:
                 break;
@@ -48,8 +54,12 @@ public class Library {
         return books;
     }
 
-    public Book searchForBook(String target) {
+    public static Book searchForBook(String target) {
         for (Book b : books) {
+            if (b == null) {
+                break;
+            }
+
             if (b.getTitle().equalsIgnoreCase(target)) {
                 return b;
             }
@@ -57,6 +67,4 @@ public class Library {
 
         return null;
     }
-
-
 }
