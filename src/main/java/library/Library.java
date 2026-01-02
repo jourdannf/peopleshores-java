@@ -1,12 +1,13 @@
 package library;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Library {
-    private static Book[] books;
+    private static ArrayList<Book> books = new ArrayList<Book>();
     private static Patron currentPatron;
-    private static Patron[] allPatrons = new Patron[1000];
-    private static int patronIdx = 0;
+    private static ArrayList<Patron> allPatrons = new ArrayList<Patron>();
     private static boolean keepAsking = true;
 
     public static void main(String[] args) {
@@ -81,15 +82,15 @@ public class Library {
 
     }
 
-    private static Book[] seedData() {
-        Book[] books = new Book[1000];
+    private static ArrayList<Book> seedData() {
+        ArrayList<Book> books = new ArrayList<Book>();
 
         String[] titles = {"Meeting the Universe Halfway", "The Programmer's Brain", "Test Driven Development", "This Is How You Lose the Time War"};
         String[] authors = {"Karen Barad", "Felienne Hermans", "Peter Watts", "Kent Beck", "Amal El-Mohtar and Max Gladstone"};
         String[] isbns = {"978-0822339175", "978-1617298677", "978-1250237484", "978-0321146533", "978-1529405231"};
 
         for (int i = 0; i < titles.length; ++i) {
-            books[i] = new Book(titles[i], authors[i], isbns[i]);
+            books.add(new Book(titles[i], authors[i], isbns[i]));
         }
 
         return books;
@@ -112,6 +113,8 @@ public class Library {
     public static void handleExchange(String bookTitle, String type) {
 
         Book borrowedBook = searchForBook(bookTitle);
+        boolean firstNull = false;
+        int firstNullIdx = 0;
 
         if (borrowedBook == null) {
             System.out.println("We don't have that book in our library. \nPlease try to " + type
@@ -127,19 +130,32 @@ public class Library {
                 System.out.println("Sorry, we currently have this book in stock. You're returning this book to the wrong library.");
                 return;
             } else {
+                //Borrow adds to patron's borrowed books and return removes it
+                //search for book and if it's found remove it, otherwise add it
+
+                ArrayList<Book> patronBorrowedBooks = currentPatron.getBorrowedBooks();
+
+                //NOTE: Different implementation needs to be done
+                if(patronBorrowedBooks != null && patronBorrowedBooks.contains(borrowedBook)) {
+                    patronBorrowedBooks.remove(borrowedBook);
+                }else {
+                    patronBorrowedBooks.add(borrowedBook);
+                }
+
                 System.out.println("Ok, " + type + " is complete.");
             }
 
-            boolean available = borrowedBook.getAvailable();
+            borrowedBook.setAvailable(!avail);
+
+//            boolean available = borrowedBook.getAvailable();
 
         }
     }
 
     public static void registerPatron(String name) {
-        allPatrons[patronIdx] = new Patron(name);
+        allPatrons.add(new Patron(name));
 
         System.out.println("Okay, " + name + ", you've been registered.");
-        ++patronIdx;
     }
 
     public static Patron searchForPatron(String name) {
@@ -164,11 +180,11 @@ public class Library {
         Library.currentPatron = currentPatron;
     }
 
-    public static Patron[] getAllPatrons() {
+    public static ArrayList<Patron> getAllPatrons() {
         return allPatrons;
     }
 
-    public static void setAllPatrons(Patron[] allPatrons) {
+    public static void setAllPatrons(ArrayList<Patron> allPatrons) {
         Library.allPatrons = allPatrons;
     }
 
