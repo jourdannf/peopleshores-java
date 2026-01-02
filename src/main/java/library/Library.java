@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class Library {
     private static Book[] books;
     private static Patron currentPatron;
+    private static Patron[] allPatrons = new Patron[1000];
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -12,13 +13,9 @@ public class Library {
         books = seedData();
 
         System.out.println("Welcome to Our Library!");
-        System.out.println("Before we begin, please register your account to gain access to our library.");
-        System.out.println("Enter your name: ");
-        String name = input.nextLine();
-        registerUser(name);
 
         System.out.println("""
-                Available Actions: borrow, return, search
+                Available Actions: register, borrow, return, search, switch patron
                 Please enter your action:""");
 
 
@@ -51,6 +48,12 @@ public class Library {
                     System.out.println("Book not found! Try searching for a different book. ");
                 }
                 break;
+            case "register":
+                System.out.println("Enter the name of the new patron: ");
+                String name = input.nextLine();
+                registerUser(name);
+            case "set active patron":
+
             default:
                 break;
         }
@@ -113,7 +116,6 @@ public class Library {
 
     public static void registerUser(String name) {
         Patron newUser = new Patron(name);
-        setCurrentPatron(newUser);
 
         System.out.println("Okay, " + currentPatron.getName() + ", you've been registered.");
     }
@@ -124,5 +126,13 @@ public class Library {
 
     public static void setCurrentPatron(Patron currentPatron) {
         Library.currentPatron = currentPatron;
+    }
+
+    public static Patron[] getAllPatrons() {
+        return allPatrons;
+    }
+
+    public static void setAllPatrons(Patron[] allPatrons) {
+        Library.allPatrons = allPatrons;
     }
 }
