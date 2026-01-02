@@ -4,16 +4,23 @@ import java.util.Scanner;
 
 public class Library {
     private static Book[] books;
+    private static Patron currentPatron;
 
     public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
         books = seedData();
 
         System.out.println("Welcome to Our Library!");
+        System.out.println("Before we begin, please register your account to gain access to our library.");
+        System.out.println("Enter your name: ");
+        String name = input.nextLine();
+        registerUser(name);
+
         System.out.println("""
                 Available Actions: borrow, return, search
                 Please enter your action:""");
 
-        Scanner input = new Scanner(System.in);
 
         String action = input.nextLine();
         String target;
@@ -102,5 +109,20 @@ public class Library {
             boolean available = borrowedBook.getAvailable();
 
         }
+    }
+
+    public static void registerUser(String name) {
+        Patron newUser = new Patron(name);
+        setCurrentPatron(newUser);
+
+        System.out.println("Okay, " + currentPatron.getName() + ", you've been registered.");
+    }
+
+    public static Patron getCurrentPatron() {
+        return currentPatron;
+    }
+
+    public static void setCurrentPatron(Patron currentPatron) {
+        Library.currentPatron = currentPatron;
     }
 }
