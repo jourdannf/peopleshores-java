@@ -1,5 +1,7 @@
 package library;
 
+import org.w3c.dom.ls.LSOutput;
+
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -113,8 +115,7 @@ public class Library {
     public static void handleExchange(String bookTitle, String type) {
 
         Book borrowedBook = searchForBook(bookTitle);
-        boolean firstNull = false;
-        int firstNullIdx = 0;
+        ArrayList<Book> patronBorrowedBooks = currentPatron.getBorrowedBooks();
 
         if (borrowedBook == null) {
             System.out.println("We don't have that book in our library. \nPlease try to " + type
@@ -123,31 +124,37 @@ public class Library {
 
             boolean avail = borrowedBook.getAvailable();
 
-            if (type.equalsIgnoreCase("borrow") && !avail) {
-                System.out.println("Sorry, that book isn't available. Try borrowing a different book.");
-                return;
-            } else if (type.equalsIgnoreCase("return") && avail) {
-                System.out.println("Sorry, we currently have this book in stock. You're returning this book to the wrong library.");
-                return;
-            } else {
-                //Borrow adds to patron's borrowed books and return removes it
-                //search for book and if it's found remove it, otherwise add it
+            if (type.equalsIgnoreCase("borrow")) {
+                if (!avail) {
+                    System.out.println(currentPatron.getName() + " cannot borrow this book.");
+                    if (currentPatron.getBorrowedBooks().contains(borrowedBook)) {
+                        System.out.println("Tom has already checked out this book.");
+                    }else {
+                        System.out.println("It's currently checked out.");
+                    }
 
-                ArrayList<Book> patronBorrowedBooks = currentPatron.getBorrowedBooks();
-
-                //NOTE: Different implementation needs to be done
-                if(patronBorrowedBooks != null && patronBorrowedBooks.contains(borrowedBook)) {
-                    patronBorrowedBooks.remove(borrowedBook);
-                }else {
-                    patronBorrowedBooks.add(borrowedBook);
+                    return;
                 }
+            }else {
+                if (avail) {
+                    System.out.println("Sorry, we currently have this book in stock. " + currentPatron.getName() + " cannot return this book here.");
+                    return;
+                }else {
+                    if (!currentPatron.getBorrowedBooks().contains(borrowedBook)) {
+                        System.out.println("Sorry, we don't have " + currentPatron.getName() + " listed as the person who checked out this book. \nThey need to return a different book.");
+                        return;
+                    }
+                }
+            }
 
-                System.out.println("Ok, " + type + " is complete.");
+            if(patronBorrowedBooks.contains(borrowedBook)) {
+                patronBorrowedBooks.remove(borrowedBook);
+            }else {
+                patronBorrowedBooks.add(borrowedBook);
             }
 
             borrowedBook.setAvailable(!avail);
 
-//            boolean available = borrowedBook.getAvailable();
 
         }
     }
