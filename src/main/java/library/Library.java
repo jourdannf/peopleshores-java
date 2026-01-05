@@ -1,13 +1,9 @@
 package library;
-
-import org.w3c.dom.ls.LSOutput;
-
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Library {
-    private static ArrayList<Book> books = new ArrayList<Book>();
+    private static ArrayList<LibraryItem> items = new ArrayList<LibraryItem>();
     private static Patron currentPatron;
     private static ArrayList<Patron> allPatrons = new ArrayList<Patron>();
     private static boolean keepAsking = true;
@@ -15,13 +11,13 @@ public class Library {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        books = seedData();
+        items = seedData();
 
         System.out.println("Welcome to Our Library!");
 
         while (keepAsking) {
             System.out.println("""
-                Available Actions: register, borrow, return, search, set active patron, add a new book
+                Available Actions: register, borrow, return, search, set active patron, add a new item
                 Please enter your action:""");
 
 
@@ -31,7 +27,7 @@ public class Library {
 
             switch (action) {
                 case "borrow":
-                    System.out.println("Which book did you want to borrow? ");
+                    System.out.println("Which item did you want to borrow? ");
                     target = input.nextLine();
 
                     handleExchange(target, action);
@@ -45,14 +41,14 @@ public class Library {
 
                     break;
                 case "search":
-                    System.out.println("Enter the title of the book you're looking for: ");
+                    System.out.println("Enter the title of the item you're looking for: ");
                     target = input.nextLine();
-                    Book result = searchForBook(target);
+                    LibraryItem result = searchForItem(target);
 
                     if (result != null) {
-                        System.out.println(result + (result.getAvailable() ? " is not borrowed." : " is borrowed by " + result.getCheckedOutBy()));
+                        System.out.println(result + (result.getAvailable() ? " is not borrowed." : " is borrowed by " + result.getCheckedOutBy().getName()));
                     }else {
-                        System.out.println("Book not found! Try searching for a different book. ");
+                        System.out.println("Item not found! Try searching for an item with a different title. ");
                     }
                     break;
                 case "register":
@@ -67,25 +63,66 @@ public class Library {
 
                     if (p != null) {
                         setCurrentPatron(p);
-                        System.out.println("Okay, the current patron you're attending to is: " + currentPatron.getName());
+                        System.out.println("The current patron you're attending to is: " + currentPatron.getName());
                     }else {
                         System.out.println("That patron is not in our system. Please try registering them. ");
                     }
                     break;
                 case "add a new item":
-                    System.out.println("What's the title of the book you want to add?");
+                    System.out.println("What kind of item did you want to add? \n(book, cd, dvd)");
+                    String itemType = input.nextLine();
+
+                    System.out.println("What's the title of the " + itemType.toLowerCase() + " you want to add?");
                     String title = input.nextLine();
 
-                    System.out.println("Who's the author of the book you want to add? ");
-                    String author = input.nextLine();
-
-                    System.out.println("What's the ISBN of the book you want to add? ");
+                    System.out.println("What's the ISBN of the " + itemType.toLowerCase() + " you want to add? ");
                     String isbn = input.nextLine();
 
-                    Book newBook = new Book(title, author, isbn);
-                    books.add(newBook);
+                    switch (itemType) {
+                        case "book":
 
-                    System.out.println(title + " has sucessfully been added to our library system.");
+                            System.out.println("Who's the author of the book you want to add? ");
+                            String author = input.nextLine();
+
+                            Book newBook = new Book(title, author, isbn);
+                            items.add(newBook);
+
+                            System.out.println(title + " has successfully been added to our library system.");
+                            break;
+                        case "cd":
+                        case "dvd":
+                            System.out.println("How long is the " + title + "? (Enter the amount of minutes in numerical format)");
+                            double runningTime = input.nextInt();
+
+                            System.out.println("What's the genre of the " + title + "?");
+                            String genre = input.nextLine();
+
+                            if (itemType.equalsIgnoreCase("cd")) {
+                                System.out.println("Who's the artist who made " + title + "?");
+                                String artist = input.nextLine();
+
+                                System.out.println("How many tracks are on " + title + "? (Enter the amount of tracks in numerical format)");
+                                int numOfTracks = input.nextInt();
+
+                                CD newCD = new CD(title, artist, runningTime, genre, numOfTracks, isbn);
+                            }else {
+                                System.out.println("Is the dvd a movie or show? (movie/show)");
+                                String type = input.nextLine();
+
+                                while (!(type.equalsIgnoreCase("movie") || type.equalsIgnoreCase("show"))) {
+                                    System.out.println("Invalid input. Please enter if the dvd is a show or a movie.");
+                                    type = input.nextLine();
+                                }
+
+                                System.out.println("What resolution is " + title + "? (Enter only the numerical value)");
+                                int resolution = input.nextInt();
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+
+
                     break;
                 case "exit":
                     keepAsking = false;
@@ -96,25 +133,23 @@ public class Library {
         }
     }
 
-    private static ArrayList<Book> seedData() {
-        ArrayList<Book> books = new ArrayList<Book>();
+    private static ArrayList<LibraryItem> seedData() {
+        ArrayList<LibraryItem> items = new ArrayList<LibraryItem>();
 
         String[] titles = {"Meeting the Universe Halfway", "The Programmer's Brain", "Blindsight", "Test Driven Development", "This Is How You Lose the Time War"};
         String[] authors = {"Karen Barad", "Felienne Hermans", "Peter Watts", "Kent Beck", "Amal El-Mohtar and Max Gladstone"};
         String[] isbns = {"978-0822339175", "978-1617298677", "978-1250237484", "978-0321146533", "978-1529405231"};
 
         for (int i = 0; i < titles.length; ++i) {
-            books.add(new Book(titles[i], authors[i], isbns[i]));
+            items.add(new Book(titles[i], authors[i], isbns[i]));
         }
-
-        return books;
+        return items;
     }
 
-    public static Book searchForBook(String target) {
-        for (Book b : books) {
-            if (b == null) {
-                break;
-            }
+    public static LibraryItem searchForItem(String target) {
+
+        for (LibraryItem item : items) {
+            Book b = (Book) item;
 
             if (b.getTitle().equalsIgnoreCase(target)) {
                 return b;
@@ -126,20 +161,20 @@ public class Library {
 
     public static void handleExchange(String bookTitle, String type) {
 
-        Book borrowedBook = searchForBook(bookTitle);
-        ArrayList<Book> patronBorrowedBooks = currentPatron.getBorrowedBooks();
+        LibraryItem borrowedItem = searchForItem(bookTitle);
+        ArrayList<LibraryItem> patronBorrowedItems = currentPatron.getBorrowedItems();
 
-        if (borrowedBook == null) {
+        if (borrowedItem == null) {
             System.out.println("We don't have that book in our library. \nPlease try to " + type
                     + " a book that's available in our library.");
         }else {
 
-            boolean avail = borrowedBook.getAvailable();
+            boolean avail = borrowedItem.getAvailable();
 
             if (type.equalsIgnoreCase("borrow")) {
                 if (!avail) {
                     System.out.println(currentPatron.getName() + " cannot borrow this book.");
-                    if (currentPatron.getBorrowedBooks().contains(borrowedBook)) {
+                    if (currentPatron.getBorrowedItems().contains(borrowedItem)) {
                         System.out.println("Tom has already checked out this book.");
                     }else {
                         System.out.println("It's currently checked out.");
@@ -152,22 +187,25 @@ public class Library {
                     System.out.println("Sorry, we currently have this book in stock. " + currentPatron.getName() + " cannot return this book here.");
                     return;
                 }else {
-                    if (!currentPatron.getBorrowedBooks().contains(borrowedBook)) {
+                    if (!currentPatron.getBorrowedItems().contains(borrowedItem)) {
                         System.out.println("Sorry, we don't have " + currentPatron.getName() + " listed as the person who checked out this book. \nThey need to return a different book.");
                         return;
                     }
                 }
             }
 
-            if(patronBorrowedBooks.contains(borrowedBook)) {
-                patronBorrowedBooks.remove(borrowedBook);
-                borrowedBook.setCheckedOutBy(null);
-            }else {
-                patronBorrowedBooks.add(borrowedBook);
-                borrowedBook.setCheckedOutBy(currentPatron);
+            if(patronBorrowedItems.contains(borrowedItem)) {//return
+                patronBorrowedItems.remove(borrowedItem);
+                borrowedItem.setCheckedOutBy(null);
+                System.out.println(borrowedItem.getTitle() + " has been successfully returned.");
+            }else {//borrow
+                patronBorrowedItems.add(borrowedItem);
+                borrowedItem.setCheckedOutBy(currentPatron);
+
+                System.out.println("Borrow of " + borrowedItem.getTitle() + " is complete!");
             }
 
-            borrowedBook.setAvailable(!avail);
+            borrowedItem.setAvailable(!avail);
 
 
         }

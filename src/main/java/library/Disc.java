@@ -1,22 +1,13 @@
 package library;
 
 public class Disc extends LibraryItem{
-    private String title;
     private double runningTime;
     private String genre;
 
-    Disc(String title, double runningTime, String genre) {
-        this.title = title;
+    Disc(String title, double runningTime, String genre, String isbn) {
+        super(title, isbn);
         this.runningTime = runningTime;
         this.genre = genre;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
     }
 
     public double getRunningTime() {
@@ -37,48 +28,46 @@ public class Disc extends LibraryItem{
 
     @Override
     public String toString() {
-        return title;
+        return getTitle() + ", ISBN " + getIsbn();
     }
 }
 
 class CD extends Disc {
-    private String[] tracks;
-    private double[] tracksRunTime;
+    private String artist;
+    private int numOfTracks;
 
-    CD(String title, double runningTime, String genre, String[] tracks, double[] tracksRunTime){
-        super(title, runningTime, genre);
+    CD(String title, String artist, double runningTime, String genre, int numOfTracks, String isbn){
+        super(title, runningTime, genre, isbn);
 
-        this.tracks = tracks;
-        this.tracksRunTime = tracksRunTime;
+        this.numOfTracks = numOfTracks;
+        this.artist = artist;
     }
 
-    public double[] getTracksRunTime() {
-        return tracksRunTime;
+    public String getArtist() {
+        return artist;
     }
 
-    public void setTracksRunTime(double[] tracksRunTime) {
-        this.tracksRunTime = tracksRunTime;
+    public void setArtist(String artist) {
+        this.artist = artist;
     }
 
-    public String[] getTracks() {
-        return tracks;
+    public int getNumOfTracks() {
+        return numOfTracks;
     }
 
-    public void setTracks(String[] tracks) {
-        this.tracks = tracks;
+    public void setNumOfTracks(int numOfTracks) {
+        this.numOfTracks = numOfTracks;
     }
 }
 
 class DVD extends Disc {
     private String type; //show or movie
-    private String genre;
     private int resolution;
 
-    DVD(String title, double runningTime, String type, String genre, int resolution) {
-        super(title, runningTime, genre);
+    DVD(String title, double runningTime, String type, String genre, int resolution, String isbn) {
+        super(title, runningTime, genre, isbn);
 
         this.type = type;
-        this.genre = genre;
         this.resolution = resolution;
     }
 
@@ -88,16 +77,6 @@ class DVD extends Disc {
 
     public void setType(String type) {
         this.type = type;
-    }
-
-    @Override
-    public String getGenre() {
-        return genre;
-    }
-
-    @Override
-    public void setGenre(String genre) {
-        this.genre = genre;
     }
 
     public int getResolution() {

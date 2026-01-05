@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Patron {
     private String name;
-    private ArrayList<Book> borrowedBooks = new ArrayList<Book>();
+    private ArrayList<LibraryItem> borrowedItems = new ArrayList<LibraryItem>();
     private int borrowedIdx = 0;
 
     Patron(String name) {
@@ -19,12 +19,12 @@ public class Patron {
         this.name = name;
     }
 
-    public ArrayList<Book> getBorrowedBooks() {
-        return borrowedBooks;
+    public ArrayList<LibraryItem> getBorrowedItems() {
+        return borrowedItems;
     }
 
-    public void setBorrowedBooks(ArrayList<Book> borrowedBooks) {
-        this.borrowedBooks = borrowedBooks;
+    public void setBorrowedItems(ArrayList<LibraryItem> borrowedItems) {
+        this.borrowedItems = borrowedItems;
     }
 
     public int getBorrowedIdx() {
