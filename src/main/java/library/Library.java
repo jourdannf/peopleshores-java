@@ -1,4 +1,5 @@
 package library;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -81,10 +82,20 @@ public class Library {
                     switch (itemType) {
                         case "book":
 
-                            System.out.println("Who's the author of the book you want to add? ");
-                            String author = input.nextLine();
+                            boolean keepAddingAuthors = true;
+                            ArrayList<String> authors = new ArrayList<String>();
 
-                            Book newBook = new Book(title, author, isbn);
+                            while (keepAddingAuthors) {
+                                System.out.println("Who's the author of the book you want to add? ");
+                                authors.add(input.nextLine());
+
+                                System.out.println("Are there any more authors you want to add? (y/n)");
+                                //check for yes or no answer
+
+                                keepAddingAuthors = input.nextLine().equalsIgnoreCase("y");
+                            }
+
+                            Book newBook = new Book(title, authors, isbn);
                             items.add(newBook);
 
                             System.out.println(title + " has successfully been added to our library system.");
@@ -140,7 +151,7 @@ public class Library {
         String[] authors = {"Karen Barad", "Felienne Hermans", "Peter Watts", "Kent Beck", "Amal El-Mohtar and Max Gladstone"};
         String[] isbns = {"978-0822339175", "978-1617298677", "978-1250237484", "978-0321146533", "978-1529405231"};
 
-        for (int i = 0; i < titles.length; ++i) {
+        for (int i = 0; i < titles.length; ++i) { // update to array list for authors
             items.add(new Book(titles[i], authors[i], isbns[i]));
         }
         return items;
