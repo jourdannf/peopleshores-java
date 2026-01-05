@@ -5,6 +5,7 @@ public class Book {
     private String author;
     private String isbn;
     private boolean available = true;
+    private Patron checkedOutBy;
 
     Book(String title, String author, String isbn) {
         this.title = title;
@@ -42,6 +43,14 @@ public class Book {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public Patron getCheckedOutBy() {
+        return checkedOutBy;
+    }
+
+    public void setCheckedOutBy(Patron checkedOutBy) {
+        this.checkedOutBy = checkedOutBy;
     }
 
     @Override

@@ -21,7 +21,7 @@ public class Library {
 
         while (keepAsking) {
             System.out.println("""
-                Available Actions: register, borrow, return, search, set active patron
+                Available Actions: register, borrow, return, search, set active patron, add a new book
                 Please enter your action:""");
 
 
@@ -50,7 +50,7 @@ public class Library {
                     Book result = searchForBook(target);
 
                     if (result != null) {
-                        System.out.println(result);
+                        System.out.println(result + (result.getAvailable() ? " is not borrowed." : " is borrowed by " + result.getCheckedOutBy()));
                     }else {
                         System.out.println("Book not found! Try searching for a different book. ");
                     }
@@ -72,6 +72,21 @@ public class Library {
                         System.out.println("That patron is not in our system. Please try registering them. ");
                     }
                     break;
+                case "add a new book":
+                    System.out.println("What's the title of the book you want to add?");
+                    String title = input.nextLine();
+
+                    System.out.println("Who's the author of the book you want to add? ");
+                    String author = input.nextLine();
+
+                    System.out.println("What's the ISBN of the book you want to add? ");
+                    String isbn = input.nextLine();
+
+                    Book newBook = new Book(title, author, isbn);
+                    books.add(newBook);
+
+                    System.out.println(title + " has sucessfully been added to our library system.");
+                    break;
                 case "exit":
                     keepAsking = false;
                     break;
@@ -79,15 +94,12 @@ public class Library {
                     break;
             }
         }
-
-
-
     }
 
     private static ArrayList<Book> seedData() {
         ArrayList<Book> books = new ArrayList<Book>();
 
-        String[] titles = {"Meeting the Universe Halfway", "The Programmer's Brain", "Test Driven Development", "This Is How You Lose the Time War"};
+        String[] titles = {"Meeting the Universe Halfway", "The Programmer's Brain", "Blindsight", "Test Driven Development", "This Is How You Lose the Time War"};
         String[] authors = {"Karen Barad", "Felienne Hermans", "Peter Watts", "Kent Beck", "Amal El-Mohtar and Max Gladstone"};
         String[] isbns = {"978-0822339175", "978-1617298677", "978-1250237484", "978-0321146533", "978-1529405231"};
 
@@ -149,8 +161,10 @@ public class Library {
 
             if(patronBorrowedBooks.contains(borrowedBook)) {
                 patronBorrowedBooks.remove(borrowedBook);
+                borrowedBook.setCheckedOutBy(null);
             }else {
                 patronBorrowedBooks.add(borrowedBook);
+                borrowedBook.setCheckedOutBy(currentPatron);
             }
 
             borrowedBook.setAvailable(!avail);
