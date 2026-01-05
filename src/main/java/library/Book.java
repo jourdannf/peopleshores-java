@@ -1,6 +1,6 @@
 package library;
 
-public class Book {
+public class Book extends LibraryItem{
     private String title;
     private String author;
     private String isbn;

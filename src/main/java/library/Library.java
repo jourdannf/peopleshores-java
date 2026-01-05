@@ -72,7 +72,7 @@ public class Library {
                         System.out.println("That patron is not in our system. Please try registering them. ");
                     }
                     break;
-                case "add a new book":
+                case "add a new item":
                     System.out.println("What's the title of the book you want to add?");
                     String title = input.nextLine();
 
