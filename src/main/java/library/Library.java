@@ -1,6 +1,7 @@
 package library;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Library {
@@ -75,7 +76,7 @@ public class Library {
                 case "set active patron":
                     System.out.println("Who's the current patron that you're attending to? ");
                     name = input.nextLine();
-                    Patron p = searchForPatron(name);
+                    Patron p = searchForPatron(name.toLowerCase());
 
                     if (p != null) {
                         setCurrentPatron(p);
@@ -95,26 +96,32 @@ public class Library {
                     System.out.println("What's the title of the " + itemType.toLowerCase() + " you want to add?");
                     String title = input.nextLine();
 
-                    System.out.println("What's the ISBN of the " + itemType.toLowerCase() + " you want to add? ");
-                    String isbn = input.nextLine();
-
                     LibraryItem newItem = null;
 
                     switch (itemType) {
                         case "book":
 
+                            System.out.println("What's the ISBN of the " + itemType.toLowerCase() + " you want to add? ");
+                            String isbn = input.nextLine();
+
                             boolean keepAddingAuthors = true;
-                            ArrayList<String> authors = new ArrayList<String>();
+//                            ArrayList<String> authors = new ArrayList<String>();
 
-                            while (keepAddingAuthors) {
-                                System.out.println("Who's the author of the book you want to add? ");
-                                authors.add(input.nextLine());
+                            System.out.println("Who are the author(s) of the book? (Comma separated please) ");
 
-                                System.out.println("Are there any more authors you want to add? (y/n)");
-                                //check for yes or no answer
+                            String allAuthors = input.nextLine();
+                            ArrayList<String> authors = new ArrayList<String>(Arrays.asList(allAuthors.split(",")));
 
-                                keepAddingAuthors = input.nextLine().equalsIgnoreCase("y");
-                            }
+//                            while (keepAddingAuthors) {
+//
+//
+//                                authors.add(input.nextLine());
+//
+//                                System.out.println("Are there any more authors you want to add? (y/n)");
+//                                //check for yes or no answer
+//
+//                                keepAddingAuthors = input.nextLine().equalsIgnoreCase("y");
+//                            }
 
                             newItem = new Book(title, authors, isbn, "book");
 
@@ -136,7 +143,7 @@ public class Library {
                                 int numOfTracks = input.nextInt();
                                 input.nextLine();
 
-                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, isbn, "cd", quantity);
+                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, "cd", quantity);
                             }else {
                                 System.out.println("Is the dvd a movie or show? (movie/show)");
                                 String format = input.nextLine();
@@ -149,7 +156,7 @@ public class Library {
                                 System.out.println("What resolution is " + title + "? (Enter only the numerical value)");
                                 int resolution = input.nextInt();
 
-                                newItem = new DVD(title, runningTime, format, genre, resolution, isbn, "dvd", quantity);
+                                newItem = new DVD(title, runningTime, format, genre, resolution, quantity);
                             }
                             break;
                         default:
@@ -196,7 +203,8 @@ public class Library {
                 return item;
             }
 
-            if (item.getType().equalsIgnoreCase("book")) {
+            if (item instanceof Book) {
+
                 Book b = (Book) item;
 
                 for (String a: b.getAuthors()) {
@@ -311,7 +319,7 @@ public class Library {
                 possibleItems += item.toString() + "\n";
             }
 
-            if (item.getType().equalsIgnoreCase("book")) {
+            if (item instanceof Book) {
                 Book b = (Book) item;
 
                 for (String a : b.getAuthors()) {

@@ -6,20 +6,16 @@ public class LibraryItem {
     private String title;
     private boolean available;
     private ArrayList<Patron> checkedOutBy = new ArrayList<Patron>();
-    private String isbn;
-    private String type;
     private int amount;
 
-    LibraryItem(String title, String isbn, String type, int amount) {
+    LibraryItem(String title, int amount) {
         this.title = title;
         this.available = true;
-        this.isbn = isbn;
-        this.type = type;
         this.amount = amount;
     }
 
-    LibraryItem(String title, String isbn, String type) {
-        this(title, isbn, type, 5);
+    LibraryItem(String title) {
+        this(title, 5);
     }
 
     public String getTitle() {
@@ -28,14 +24,6 @@ public class LibraryItem {
 
     public void setTitle(String title) {
         this.title = title;
-    }
-
-    public String getIsbn() {
-        return isbn;
-    }
-
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
     }
 
     public boolean getAvailable() {
@@ -52,14 +40,6 @@ public class LibraryItem {
 
     public void setCheckedOutBy(ArrayList<Patron> checkedOutBy) {
         this.checkedOutBy = checkedOutBy;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public int getAmount() {
