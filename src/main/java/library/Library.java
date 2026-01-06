@@ -1,6 +1,7 @@
 package library;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Library {
@@ -28,6 +29,11 @@ public class Library {
 
             switch (action) {
                 case "borrow":
+                    if (currentPatron == null) {
+                        System.out.println("There's currently no active patron. Please set an active patron to perform this action.");
+                        break;
+                    }
+
                     System.out.println("Which item did you want to borrow? ");
                     target = input.nextLine();
 
@@ -35,6 +41,11 @@ public class Library {
 
                     break;
                 case "return":
+                    if (currentPatron == null) {
+                        System.out.println("There's currently no active patron. Please set an active patron to perform this action.");
+                        break;
+                    }
+
                     System.out.println("Which book did you want to return? ");
                     target = input.nextLine();
 
@@ -79,6 +90,8 @@ public class Library {
                     System.out.println("What's the ISBN of the " + itemType.toLowerCase() + " you want to add? ");
                     String isbn = input.nextLine();
 
+                    LibraryItem newItem = null;
+
                     switch (itemType) {
                         case "book":
 
@@ -95,15 +108,14 @@ public class Library {
                                 keepAddingAuthors = input.nextLine().equalsIgnoreCase("y");
                             }
 
-                            Book newBook = new Book(title, authors, isbn);
-                            items.add(newBook);
+                            newItem = new Book(title, authors, isbn);
 
-                            System.out.println(title + " has successfully been added to our library system.");
                             break;
                         case "cd":
                         case "dvd":
                             System.out.println("How long is the " + title + "? (Enter the amount of minutes in numerical format)");
                             double runningTime = input.nextInt();
+                            input.nextLine();
 
                             System.out.println("What's the genre of the " + title + "?");
                             String genre = input.nextLine();
@@ -114,8 +126,9 @@ public class Library {
 
                                 System.out.println("How many tracks are on " + title + "? (Enter the amount of tracks in numerical format)");
                                 int numOfTracks = input.nextInt();
+                                input.nextLine();
 
-                                CD newCD = new CD(title, artist, runningTime, genre, numOfTracks, isbn);
+                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, isbn);
                             }else {
                                 System.out.println("Is the dvd a movie or show? (movie/show)");
                                 String type = input.nextLine();
@@ -127,12 +140,19 @@ public class Library {
 
                                 System.out.println("What resolution is " + title + "? (Enter only the numerical value)");
                                 int resolution = input.nextInt();
+
+                                newItem = new DVD(title, runningTime, type, genre, resolution, isbn);
                             }
                             break;
                         default:
+                            System.out.println("We don't accept that type of item here.");
                             break;
                     }
 
+                    if (newItem != null) {
+                        items.add(newItem);
+                        System.out.println(title + " has successfully been added to our library system.");
+                    }
 
                     break;
                 case "exit":
@@ -148,11 +168,12 @@ public class Library {
         ArrayList<LibraryItem> items = new ArrayList<LibraryItem>();
 
         String[] titles = {"Meeting the Universe Halfway", "The Programmer's Brain", "Blindsight", "Test Driven Development", "This Is How You Lose the Time War"};
-        String[] authors = {"Karen Barad", "Felienne Hermans", "Peter Watts", "Kent Beck", "Amal El-Mohtar and Max Gladstone"};
+        String[][] authors = {{"Karen Barad"}, {"Felienne Hermans"}, {"Peter Watts"}, {"Kent Beck"}, {"Amal El-Mohtar", "Max Gladstone"}};
         String[] isbns = {"978-0822339175", "978-1617298677", "978-1250237484", "978-0321146533", "978-1529405231"};
 
         for (int i = 0; i < titles.length; ++i) { // update to array list for authors
-            items.add(new Book(titles[i], authors[i], isbns[i]));
+
+            items.add(new Book(titles[i], new ArrayList<String>(Arrays.asList(authors[i])), isbns[i]));
         }
         return items;
     }
@@ -160,10 +181,8 @@ public class Library {
     public static LibraryItem searchForItem(String target) {
 
         for (LibraryItem item : items) {
-            Book b = (Book) item;
-
-            if (b.getTitle().equalsIgnoreCase(target)) {
-                return b;
+            if (item.getTitle().equalsIgnoreCase(target)) {
+                return item;
             }
         }
 

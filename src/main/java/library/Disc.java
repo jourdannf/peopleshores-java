@@ -58,6 +58,11 @@ class CD extends Disc {
     public void setNumOfTracks(int numOfTracks) {
         this.numOfTracks = numOfTracks;
     }
+
+    @Override
+    public String toString() {
+        return getTitle() + " by " + getArtist() + ", ISBN " + getIsbn();
+    }
 }
 
 class DVD extends Disc {

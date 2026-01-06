@@ -7,11 +7,12 @@ public class Book extends LibraryItem{
     private ArrayList<String> authors;
     private String AuthorsString = "";
 
-    Book(String title, ArrayList<String> author, String isbn) {
+    Book(String title, ArrayList<String> authors, String isbn) {
         super(title, isbn);
 
 
-        this.authors = author;
+        this.authors = authors;
+        generateAuthorsString();
 
     }
 
@@ -19,11 +20,17 @@ public class Book extends LibraryItem{
         String s = "";
 
         for (int i = 0; i < this.getAuthors().size(); ++i) {
-            if (i == this.getAuthors().size() - 1) {
-                s += " and " + this.authors.get(i);
+            if (this.getAuthors().size() == 1) {
+                s = this.authors.get(i);
+                break;
             }
 
-            s += this.authors.get(i) + (this.getAuthors().size() > 2 ? ", " : "");
+            if (i == this.getAuthors().size() - 1) {
+                s += "and " + this.authors.get(i);
+                break;
+            }
+
+            s += this.authors.get(i) + (this.getAuthors().size() > 2 ? ", " : " ");
         }
 
         setAuthorsString(s);
