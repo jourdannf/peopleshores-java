@@ -4,11 +4,24 @@ import java.util.ArrayList;
 
 public class Patron {
     private String name;
-    private ArrayList<LibraryItem> borrowedItems = new ArrayList<LibraryItem>();
+    private ArrayList<PatronItemCount> borrowedItems = new ArrayList<PatronItemCount>();
     private int borrowedIdx = 0;
 
     Patron(String name) {
         this.name = name;
+    }
+
+    public PatronItemCount searchForBorrowedItem(LibraryItem item) {
+        for (PatronItemCount i : borrowedItems) {
+            if (i.getItem().getTitle().equalsIgnoreCase(item.getTitle())) { //create equals function for PatronItemCount
+                return i;
+            }
+        }
+        return null;
+    }
+
+    public void removeAllInstanceOfItem(PatronItemCount item) {
+        borrowedItems.remove(item);
     }
 
     public String getName() {
@@ -19,11 +32,11 @@ public class Patron {
         this.name = name;
     }
 
-    public ArrayList<LibraryItem> getBorrowedItems() {
+    public ArrayList<PatronItemCount> getBorrowedItems() {
         return borrowedItems;
     }
 
-    public void setBorrowedItems(ArrayList<LibraryItem> borrowedItems) {
+    public void setBorrowedItems(ArrayList<PatronItemCount> borrowedItems) {
         this.borrowedItems = borrowedItems;
     }
 

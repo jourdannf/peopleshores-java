@@ -1,5 +1,4 @@
 package library;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
@@ -37,7 +36,7 @@ public class Library {
                     System.out.println("Which item did you want to borrow? ");
                     target = input.nextLine();
 
-                    handleExchange(target, action);
+                    handleBorrow(target);
 
                     break;
                 case "return":
@@ -46,10 +45,14 @@ public class Library {
                         break;
                     }
 
-                    System.out.println("Which book did you want to return? ");
+                    System.out.println("Which item did you want to return? ");
                     target = input.nextLine();
 
-                    handleExchange(target, action);
+                    System.out.println("How many copies did you want to return? ");
+                    int amount = input.nextInt();
+                    input.nextLine();
+
+                    handleReturn(target, amount);
 
                     break;
                 case "search":
@@ -58,10 +61,10 @@ public class Library {
                     LibraryItem result = searchForItem(target);
 
                     if (result != null) {
-                        System.out.println(result + (result.getAvailable() ? " is not borrowed." : " is borrowed by " + result.getCheckedOutBy().getName()));
+                        System.out.println(result + (result.getCheckedOutBy().isEmpty() ? " is not borrowed by anyone." : " has been borrowed by:\n" +
+                                stringifyPatrons(result.getCheckedOutBy())));
                     }else {
                         printOutOptions(target);
-//                        System.out.println("Item not found! Try searching for an item with a different title. ");
                     }
                     break;
                 case "register":
@@ -84,6 +87,10 @@ public class Library {
                 case "add a new item":
                     System.out.println("What kind of item did you want to add? \n(book, cd, dvd)");
                     String itemType = input.nextLine();
+
+                    System.out.println("How many did you want to add?");
+                    int quantity = input.nextInt();
+                    input.nextLine();
 
                     System.out.println("What's the title of the " + itemType.toLowerCase() + " you want to add?");
                     String title = input.nextLine();
@@ -129,7 +136,7 @@ public class Library {
                                 int numOfTracks = input.nextInt();
                                 input.nextLine();
 
-                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, isbn, "cd");
+                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, isbn, "cd", quantity);
                             }else {
                                 System.out.println("Is the dvd a movie or show? (movie/show)");
                                 String format = input.nextLine();
@@ -142,7 +149,7 @@ public class Library {
                                 System.out.println("What resolution is " + title + "? (Enter only the numerical value)");
                                 int resolution = input.nextInt();
 
-                                newItem = new DVD(title, runningTime, format, genre, resolution, isbn, "dvd");
+                                newItem = new DVD(title, runningTime, format, genre, resolution, isbn, "dvd", quantity);
                             }
                             break;
                         default:
@@ -203,55 +210,69 @@ public class Library {
         return null;
     }
 
-    public static void handleExchange(String bookTitle, String type) {
+    public static void handleReturn(String itemTitle, int amount) {
 
-        LibraryItem borrowedItem = searchForItem(bookTitle);
-        ArrayList<LibraryItem> patronBorrowedItems = currentPatron.getBorrowedItems();
+        LibraryItem borrowedItem = searchForItem(itemTitle);
+        ArrayList<PatronItemCount> patronBorrowedItems = currentPatron.getBorrowedItems();
 
         if (borrowedItem == null) {
-            System.out.println("We don't have that book in our library. \nPlease try to " + type
-                    + " a book that's available in our library.");
+            System.out.println("We don't have that in our library. \nPlease try to return something that's available in our library.");
+        }else {
+            PatronItemCount itemCount = currentPatron.searchForBorrowedItem(borrowedItem);
+
+            if (amount > itemCount.getCount())  {
+                System.out.println("You're trying to return more items than " + currentPatron.getName() + " currently owns. Please try again.");
+                return;
+            }else {
+                itemCount.decrementCount(amount);
+                borrowedItem.setAmount(borrowedItem.getAmount() + amount);
+                System.out.println("You've successfully returned " + amount + " items to the library.");
+            }
+
+        }
+    }
+
+    public static void handleBorrow(String itemTitle) {
+        LibraryItem borrowedItem = searchForItem(itemTitle);
+        ArrayList<PatronItemCount> patronBorrowedItems = currentPatron.getBorrowedItems();
+
+        if (borrowedItem == null) {
+            System.out.println("We don't have that in our library. \nPlease try to borrow something that's available in our library.");
         }else {
 
             boolean avail = borrowedItem.getAvailable();
+            boolean canCheckout = borrowedItem.getAmount() != 0;
 
-            if (type.equalsIgnoreCase("borrow")) {
-                if (!avail) {
-                    System.out.println(currentPatron.getName() + " cannot borrow this book.");
-                    if (currentPatron.getBorrowedItems().contains(borrowedItem)) {
-                        System.out.println("Tom has already checked out this book.");
-                    }else {
-                        System.out.println("It's currently checked out.");
-                    }
 
-                    return;
-                }
+            if (!canCheckout) {
+                System.out.println(currentPatron.getName() + " cannot borrow this book because it's currently out of stock. ");
+
             }else {
-                if (avail) {
-                    System.out.println("Sorry, we currently have this book in stock. " + currentPatron.getName() + " cannot return this book here.");
-                    return;
+
+                ArrayList<Patron> checkedOutBy = borrowedItem.getCheckedOutBy();
+
+                if (!checkedOutBy.contains(currentPatron)) { //first time
+                    checkedOutBy.add(currentPatron);
+                    borrowedItem.setCheckedOutBy(checkedOutBy);
+
+                    PatronItemCount itemInitializer = new PatronItemCount(currentPatron, borrowedItem);
+                    patronBorrowedItems.add(itemInitializer);
                 }else {
-                    if (!currentPatron.getBorrowedItems().contains(borrowedItem)) {
-                        System.out.println("Sorry, we don't have " + currentPatron.getName() + " listed as the person who checked out this book. \nThey need to return a different book.");
+                    //search for the correct item from patronBorrowedItems and add one to its item count
+                    PatronItemCount itemCount = currentPatron.searchForBorrowedItem(borrowedItem);
+
+                    if (itemCount != null) {
+                        itemCount.setCount(itemCount.getCount() + 1);
+                    }else {
+                        System.out.println("Issue finding how many of this item the current user holds. Unable to borrow.");
                         return;
                     }
                 }
-            }
 
-            if(patronBorrowedItems.contains(borrowedItem)) {//return
-                patronBorrowedItems.remove(borrowedItem);
-                borrowedItem.setCheckedOutBy(null);
-                System.out.println(borrowedItem.getTitle() + " has been successfully returned.");
-            }else {//borrow
-                patronBorrowedItems.add(borrowedItem);
-                borrowedItem.setCheckedOutBy(currentPatron);
+                borrowedItem.setAmount(borrowedItem.getAmount() - 1);
 
                 System.out.println("Borrow of " + borrowedItem.getTitle() + " is complete!");
             }
-
-            borrowedItem.setAvailable(!avail);
-
-
         }
     }
 
@@ -309,8 +330,14 @@ public class Library {
                 "Try searching for an item with a different title or author. ");
     }
 
-    public static Patron getCurrentPatron() {
-        return currentPatron;
+    public static String stringifyPatrons(ArrayList<Patron> patrons) {
+        String result = "";
+
+        for (Patron p : patrons) {
+            result += p.getName() + "\n";
+        }
+
+        return result.trim();
     }
 
     public static void setCurrentPatron(Patron currentPatron) {

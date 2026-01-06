@@ -7,6 +7,14 @@ public class Book extends LibraryItem{
     private ArrayList<String> authors;
     private String AuthorsString = "";
 
+    Book(String title, ArrayList<String> authors, String isbn, String type, int amount) {
+        super(title, isbn, type, amount);
+
+        this.authors = authors;
+        generateAuthorsString();
+
+    }
+
     Book(String title, ArrayList<String> authors, String isbn, String type) {
         super(title, isbn, type);
 

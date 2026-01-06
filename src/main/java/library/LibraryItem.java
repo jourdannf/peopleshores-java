@@ -1,19 +1,21 @@
 package library;
 
+import java.util.ArrayList;
+
 public class LibraryItem {
     private String title;
     private boolean available;
-    private Patron checkedOutBy;
+    private ArrayList<Patron> checkedOutBy = new ArrayList<Patron>();
     private String isbn;
     private String type;
-    private int limit;
+    private int amount;
 
-    LibraryItem(String title, String isbn, String type, int limit) {
+    LibraryItem(String title, String isbn, String type, int amount) {
         this.title = title;
         this.available = true;
         this.isbn = isbn;
         this.type = type;
-        this.limit = limit;
+        this.amount = amount;
     }
 
     LibraryItem(String title, String isbn, String type) {
@@ -44,11 +46,11 @@ public class LibraryItem {
         this.available = available;
     }
 
-    public Patron getCheckedOutBy() {
+    public ArrayList<Patron> getCheckedOutBy() {
         return checkedOutBy;
     }
 
-    public void setCheckedOutBy(Patron checkedOutBy) {
+    public void setCheckedOutBy(ArrayList<Patron> checkedOutBy) {
         this.checkedOutBy = checkedOutBy;
     }
 
@@ -60,12 +62,12 @@ public class LibraryItem {
         this.type = type;
     }
 
-    public int getLimit() {
+    public int getAmount() {
 
-        return limit;
+        return amount;
     }
 
-    public void setLimit(int limit) {
-        this.limit = limit;
+    public void setAmount(int amount) {
+        this.amount = amount;
     }
 }
