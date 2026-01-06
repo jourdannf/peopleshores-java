@@ -6,12 +6,18 @@ public class LibraryItem {
     private Patron checkedOutBy;
     private String isbn;
     private String type;
+    private int limit;
 
-    LibraryItem(String title, String isbn, String type) {
+    LibraryItem(String title, String isbn, String type, int limit) {
         this.title = title;
         this.available = true;
         this.isbn = isbn;
         this.type = type;
+        this.limit = limit;
+    }
+
+    LibraryItem(String title, String isbn, String type) {
+        this(title, isbn, type, 5);
     }
 
     public String getTitle() {
@@ -52,5 +58,14 @@ public class LibraryItem {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public int getLimit() {
+
+        return limit;
+    }
+
+    public void setLimit(int limit) {
+        this.limit = limit;
     }
 }

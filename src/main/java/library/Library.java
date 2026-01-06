@@ -60,7 +60,8 @@ public class Library {
                     if (result != null) {
                         System.out.println(result + (result.getAvailable() ? " is not borrowed." : " is borrowed by " + result.getCheckedOutBy().getName()));
                     }else {
-                        System.out.println("Item not found! Try searching for an item with a different title. ");
+                        printOutOptions(target);
+//                        System.out.println("Item not found! Try searching for an item with a different title. ");
                     }
                     break;
                 case "register":
@@ -179,9 +180,12 @@ public class Library {
     }
 
     public static LibraryItem searchForItem(String target) {
+        target = target.toLowerCase();
 
         for (LibraryItem item : items) {
-            if (item.getTitle().equalsIgnoreCase(target)) {
+            String title = item.getTitle().toLowerCase();
+
+            if (title.equalsIgnoreCase(target)) {
                 return item;
             }
 
@@ -269,6 +273,40 @@ public class Library {
         }
 
         return null;
+    }
+
+    public static void printOutOptions(String target) {
+        target = target.toLowerCase();
+        boolean possibleItemsFound = false;
+        String possibleItems = "";
+
+        System.out.println("Item not found.");
+
+        for (LibraryItem item : items) {
+            String title = item.getTitle().toLowerCase();
+
+            if (title.contains(target)) {
+                possibleItemsFound = true;
+                possibleItems += item.toString() + "\n";
+            }
+
+            if (item.getType().equalsIgnoreCase("book")) {
+                Book b = (Book) item;
+
+                for (String a : b.getAuthors()) {
+                    a = a.toLowerCase();
+
+                    if (a.contains(target)) {
+                        possibleItemsFound = true;
+                        possibleItems += item.toString() + "\n";
+                    }
+                }
+            }
+        }
+
+        System.out.println(possibleItemsFound ?
+                "Did you mean to search for one of these items?\n" + possibleItems.trim() :
+                "Try searching for an item with a different title or author. ");
     }
 
     public static Patron getCurrentPatron() {
