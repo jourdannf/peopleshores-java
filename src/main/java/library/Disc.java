@@ -4,8 +4,8 @@ public class Disc extends LibraryItem{
     private double runningTime;
     private String genre;
 
-    Disc(String title, double runningTime, String genre, String isbn) {
-        super(title, isbn);
+    Disc(String title, double runningTime, String genre, String isbn, String type) {
+        super(title, isbn, type);
         this.runningTime = runningTime;
         this.genre = genre;
     }
@@ -36,8 +36,8 @@ class CD extends Disc {
     private String artist;
     private int numOfTracks;
 
-    CD(String title, String artist, double runningTime, String genre, int numOfTracks, String isbn){
-        super(title, runningTime, genre, isbn);
+    CD(String title, String artist, double runningTime, String genre, int numOfTracks, String isbn, String type){
+        super(title, runningTime, genre, isbn, type);
 
         this.numOfTracks = numOfTracks;
         this.artist = artist;
@@ -66,22 +66,22 @@ class CD extends Disc {
 }
 
 class DVD extends Disc {
-    private String type; //show or movie
+    private String format; //show or movie
     private int resolution;
 
-    DVD(String title, double runningTime, String type, String genre, int resolution, String isbn) {
-        super(title, runningTime, genre, isbn);
+    DVD(String title, double runningTime, String format, String genre, int resolution, String isbn, String type) {
+        super(title, runningTime, genre, isbn, type);
 
-        this.type = type;
+        this.format = format;
         this.resolution = resolution;
     }
 
-    public String getType() {
-        return type;
+    public String getFormat() {
+        return format;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setFormat(String format) {
+        this.format = format;
     }
 
     public int getResolution() {

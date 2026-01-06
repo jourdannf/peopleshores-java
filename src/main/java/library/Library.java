@@ -108,7 +108,7 @@ public class Library {
                                 keepAddingAuthors = input.nextLine().equalsIgnoreCase("y");
                             }
 
-                            newItem = new Book(title, authors, isbn);
+                            newItem = new Book(title, authors, isbn, "book");
 
                             break;
                         case "cd":
@@ -128,20 +128,20 @@ public class Library {
                                 int numOfTracks = input.nextInt();
                                 input.nextLine();
 
-                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, isbn);
+                                newItem = new CD(title, artist, runningTime, genre, numOfTracks, isbn, "cd");
                             }else {
                                 System.out.println("Is the dvd a movie or show? (movie/show)");
-                                String type = input.nextLine();
+                                String format = input.nextLine();
 
-                                while (!(type.equalsIgnoreCase("movie") || type.equalsIgnoreCase("show"))) {
+                                while (!(format.equalsIgnoreCase("movie") || format.equalsIgnoreCase("show"))) {
                                     System.out.println("Invalid input. Please enter if the dvd is a show or a movie.");
-                                    type = input.nextLine();
+                                    format = input.nextLine();
                                 }
 
                                 System.out.println("What resolution is " + title + "? (Enter only the numerical value)");
                                 int resolution = input.nextInt();
 
-                                newItem = new DVD(title, runningTime, type, genre, resolution, isbn);
+                                newItem = new DVD(title, runningTime, format, genre, resolution, isbn, "dvd");
                             }
                             break;
                         default:
@@ -173,7 +173,7 @@ public class Library {
 
         for (int i = 0; i < titles.length; ++i) { // update to array list for authors
 
-            items.add(new Book(titles[i], new ArrayList<String>(Arrays.asList(authors[i])), isbns[i]));
+            items.add(new Book(titles[i], new ArrayList<String>(Arrays.asList(authors[i])), isbns[i], "book"));
         }
         return items;
     }
@@ -183,6 +183,16 @@ public class Library {
         for (LibraryItem item : items) {
             if (item.getTitle().equalsIgnoreCase(target)) {
                 return item;
+            }
+
+            if (item.getType().equalsIgnoreCase("book")) {
+                Book b = (Book) item;
+
+                for (String a: b.getAuthors()) {
+                    if (a.equalsIgnoreCase(target)) {
+                        return item;
+                    }
+                }
             }
         }
 

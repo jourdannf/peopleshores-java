@@ -5,11 +5,13 @@ public class LibraryItem {
     private boolean available;
     private Patron checkedOutBy;
     private String isbn;
+    private String type;
 
-    LibraryItem(String title, String isbn) {
+    LibraryItem(String title, String isbn, String type) {
         this.title = title;
         this.available = true;
         this.isbn = isbn;
+        this.type = type;
     }
 
     public String getTitle() {
@@ -42,5 +44,13 @@ public class LibraryItem {
 
     public void setCheckedOutBy(Patron checkedOutBy) {
         this.checkedOutBy = checkedOutBy;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 }
