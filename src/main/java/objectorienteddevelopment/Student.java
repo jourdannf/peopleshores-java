@@ -1,0 +1,37 @@
+package objectorienteddevelopment;
+
+public class Student {
+    private String firstname;
+    private String surname;
+    private int studentID;
+
+    Student(String firstname, String surname, int studentID){
+        this.firstname = firstname;
+        this.surname = surname;
+        this.studentID = studentID;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public int getStudentID() {
+        return studentID;
+    }
+
+    public void setStudentID(int studentID) {
+        this.studentID = studentID;
+    }
+}
