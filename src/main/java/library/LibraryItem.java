@@ -2,7 +2,7 @@ package library;
 
 import java.util.ArrayList;
 
-public class LibraryItem {
+abstract public class LibraryItem {
     private String title;
     private boolean available;
     private ArrayList<Patron> checkedOutBy = new ArrayList<Patron>();
@@ -43,7 +43,6 @@ public class LibraryItem {
     }
 
     public int getAmount() {
-
         return amount;
     }
 

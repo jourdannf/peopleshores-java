@@ -1,7 +1,6 @@
 package library;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.Scanner;
 
 public class Library {
@@ -105,23 +104,11 @@ public class Library {
                             String isbn = input.nextLine();
 
                             boolean keepAddingAuthors = true;
-//                            ArrayList<String> authors = new ArrayList<String>();
 
                             System.out.println("Who are the author(s) of the book? (Comma separated please) ");
 
                             String allAuthors = input.nextLine();
                             ArrayList<String> authors = new ArrayList<String>(Arrays.asList(allAuthors.split(",")));
-
-//                            while (keepAddingAuthors) {
-//
-//
-//                                authors.add(input.nextLine());
-//
-//                                System.out.println("Are there any more authors you want to add? (y/n)");
-//                                //check for yes or no answer
-//
-//                                keepAddingAuthors = input.nextLine().equalsIgnoreCase("y");
-//                            }
 
                             newItem = new Book(title, authors, isbn, "book");
 
@@ -134,6 +121,8 @@ public class Library {
 
                             System.out.println("What's the genre of the " + title + "?");
                             String genre = input.nextLine();
+
+
 
                             if (itemType.equalsIgnoreCase("cd")) {
                                 System.out.println("Who's the artist who made " + title + "?");
@@ -221,12 +210,12 @@ public class Library {
     public static void handleReturn(String itemTitle, int amount) {
 
         LibraryItem borrowedItem = searchForItem(itemTitle);
-        ArrayList<PatronItemCount> patronBorrowedItems = currentPatron.getBorrowedItems();
+        ArrayList<PatronItemCounter> patronBorrowedItems = currentPatron.getBorrowedItems();
 
         if (borrowedItem == null) {
             System.out.println("We don't have that in our library. \nPlease try to return something that's available in our library.");
         }else {
-            PatronItemCount itemCount = currentPatron.searchForBorrowedItem(borrowedItem);
+            PatronItemCounter itemCount = currentPatron.searchForBorrowedItem(borrowedItem);
 
             if (amount > itemCount.getCount())  {
                 System.out.println("You're trying to return more items than " + currentPatron.getName() + " currently owns. Please try again.");
@@ -242,7 +231,7 @@ public class Library {
 
     public static void handleBorrow(String itemTitle) {
         LibraryItem borrowedItem = searchForItem(itemTitle);
-        ArrayList<PatronItemCount> patronBorrowedItems = currentPatron.getBorrowedItems();
+        ArrayList<PatronItemCounter> patronBorrowedItems = currentPatron.getBorrowedItems();
 
         if (borrowedItem == null) {
             System.out.println("We don't have that in our library. \nPlease try to borrow something that's available in our library.");
@@ -263,11 +252,11 @@ public class Library {
                     checkedOutBy.add(currentPatron);
                     borrowedItem.setCheckedOutBy(checkedOutBy);
 
-                    PatronItemCount itemInitializer = new PatronItemCount(currentPatron, borrowedItem);
+                    PatronItemCounter itemInitializer = new PatronItemCounter(currentPatron, borrowedItem);
                     patronBorrowedItems.add(itemInitializer);
                 }else {
                     //search for the correct item from patronBorrowedItems and add one to its item count
-                    PatronItemCount itemCount = currentPatron.searchForBorrowedItem(borrowedItem);
+                    PatronItemCounter itemCount = currentPatron.searchForBorrowedItem(borrowedItem);
 
                     if (itemCount != null) {
                         itemCount.setCount(itemCount.getCount() + 1);

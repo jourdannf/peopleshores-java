@@ -1,6 +1,6 @@
 package library;
 
-public class Disc extends LibraryItem{
+abstract public class Disc extends LibraryItem{
     private double runningTime;
     private String genre;
 
@@ -25,6 +25,7 @@ public class Disc extends LibraryItem{
     public void setGenre(String genre) {
         this.genre = genre;
     }
+
 
 }
 
@@ -58,6 +59,11 @@ class CD extends Disc {
     @Override
     public String toString() {
         return getTitle() + " by " + getArtist();
+    }
+
+    @Override
+    public CD createANewItem(int quantity, String title){
+
     }
 }
 

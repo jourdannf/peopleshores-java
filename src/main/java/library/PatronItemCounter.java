@@ -3,18 +3,18 @@ package library;
 import java.util.ArrayList;
 
 //holds how much of each item a patron has borrowed
-public class PatronItemCount {
+public class PatronItemCounter {
     private Patron patron;
     private LibraryItem item;
     private int count;
 
-    PatronItemCount(Patron patron, LibraryItem item, int count) {
+    PatronItemCounter(Patron patron, LibraryItem item, int count) {
         this.patron = patron;
         this.item = item;
         this.count = count;
     }
 
-    PatronItemCount(Patron patron, LibraryItem item) {
+    PatronItemCounter(Patron patron, LibraryItem item) {
         this(patron, item, 1);
     }
 
