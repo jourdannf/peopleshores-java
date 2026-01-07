@@ -1,6 +1,8 @@
 package objectorienteddevelopment;
 
-abstract public class Shape {
+import java.awt.*;
+
+abstract public class Shape implements Drawable {
     double x;
     double y;
     private String color;
@@ -49,7 +51,7 @@ abstract public class Shape {
 
 }
 
-class Circle extends Shape {
+abstract class Circle extends Shape {
     double radius;
 
     Circle(double x, double y, String color, double radius){
@@ -72,6 +74,10 @@ class Circle extends Shape {
         return "Type: Circle\n Area: " + getArea() + "\n Circumference:" + getDistanceAround();
     }
 
+    public void draw(Graphics object) {
+        object.drawOval((int)getX(), (int)getY(), (int)getRadius(), (int)getRadius());
+    }
+
     public double getRadius() {
         return radius;
     }
@@ -82,7 +88,7 @@ class Circle extends Shape {
 }
 
 
-class Rectangle extends Shape {
+abstract class Rectangle extends Shape {
     double width;
     double height;
 
@@ -107,6 +113,10 @@ class Rectangle extends Shape {
         return "Type: Rectangle\n Area: " + getArea() + "\n Perimeter:" + getDistanceAround();
     }
 
+    public void draw(Graphics object) {
+        object.drawRect((int)getX(), (int)getY(), (int)getWidth(), (int)getHeight());
+    }
+
     public double getWidth() {
         return width;
     }
@@ -124,14 +134,14 @@ class Rectangle extends Shape {
     }
 }
 
-class ShapeTester {
-    public static void main(String[] args) {
-        Rectangle rect = new Rectangle(10,20, "green", 10, 20);
-        System.out.println(rect.getArea());
-        System.out.println(rect.getDistanceAround());
-
-        Circle circ = new Circle(30, 100, "red", 5);
-        System.out.println(circ.getArea());
-        System.out.println(circ.getDistanceAround());
-    }
-}
+//class ShapeTester {
+//    public static void main(String[] args) {
+//        Rectangle rect = new Rectangle(10,20, "green", 10, 20);
+//        System.out.println(rect.getArea());
+//        System.out.println(rect.getDistanceAround());
+//
+//        Circle circ = new Circle(30, 100, "red", 5);
+//        System.out.println(circ.getArea());
+//        System.out.println(circ.getDistanceAround());
+//    }
+//}

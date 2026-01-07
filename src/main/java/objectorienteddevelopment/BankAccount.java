@@ -1,6 +1,6 @@
 package objectorienteddevelopment;
 
-public class BankAccount {
+abstract public class BankAccount implements Drawable {
     private double balance;
     private int accountNumber;
 
@@ -28,3 +28,4 @@ public class BankAccount {
                 '}';
     }
 }
+
