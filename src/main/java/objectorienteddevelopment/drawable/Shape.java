@@ -1,4 +1,4 @@
-package objectorienteddevelopment;
+package objectorienteddevelopment.drawable;
 
 import java.awt.*;
 
