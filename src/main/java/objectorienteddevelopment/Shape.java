@@ -51,7 +51,7 @@ abstract public class Shape implements Drawable {
 
 }
 
-abstract class Circle extends Shape {
+class Circle extends Shape {
     double radius;
 
     Circle(double x, double y, String color, double radius){
@@ -74,6 +74,7 @@ abstract class Circle extends Shape {
         return "Type: Circle\n Area: " + getArea() + "\n Circumference:" + getDistanceAround();
     }
 
+    @Override
     public void draw(Graphics object) {
         object.drawOval((int)getX(), (int)getY(), (int)getRadius(), (int)getRadius());
     }
@@ -88,7 +89,7 @@ abstract class Circle extends Shape {
 }
 
 
-abstract class Rectangle extends Shape {
+class Rectangle extends Shape {
     double width;
     double height;
 
@@ -113,6 +114,7 @@ abstract class Rectangle extends Shape {
         return "Type: Rectangle\n Area: " + getArea() + "\n Perimeter:" + getDistanceAround();
     }
 
+    @Override
     public void draw(Graphics object) {
         object.drawRect((int)getX(), (int)getY(), (int)getWidth(), (int)getHeight());
     }

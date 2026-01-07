@@ -1,8 +1,20 @@
 package objectorienteddevelopment;
 
-abstract public class BankAccount implements Drawable {
+import java.awt.*;
+
+public class BankAccount implements Drawable {
     private double balance;
-    private int accountNumber;
+    private String accountNumber;
+
+    BankAccount(double balance, String accountNumber) {
+        this.balance = balance;
+        this.accountNumber = accountNumber;
+    }
+
+    @Override
+    public void draw(Graphics obj) {
+        obj.drawString(toString(), 100, 55);
+    }
 
     public double getBalance() {
         return balance;
@@ -12,11 +24,11 @@ abstract public class BankAccount implements Drawable {
         this.balance = balance;
     }
 
-    public int getAccountNumber() {
+    public String getAccountNumber() {
         return accountNumber;
     }
 
-    public void setAccountNumber(int accountNumber) {
+    public void setAccountNumber(String accountNumber) {
         this.accountNumber = accountNumber;
     }
 
