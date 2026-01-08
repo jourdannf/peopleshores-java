@@ -2,6 +2,7 @@ package objectorienteddevelopment;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class Student implements Comparable<Student> {
@@ -74,6 +75,10 @@ class StudentTester {
         students.add(new Student("Gracie", "Adams", 6));
 
         Collections.sort(students);
+        System.out.println(students);
+
+        Comparator<Student> studentIDComparator = new SortByStudentID();
+        students.sort(studentIDComparator);
         System.out.println(students);
     }
 }
