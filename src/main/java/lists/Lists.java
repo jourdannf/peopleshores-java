@@ -11,5 +11,12 @@ public class Lists {
         numbers.add(23);
         numbers.add(7);
         numbers.add(16);
+
+        Integer sum = 0;
+        for(Integer number : numbers) {
+            sum += number;
+        }
+
+        System.out.println("Sum: " + sum);
     }
 }
