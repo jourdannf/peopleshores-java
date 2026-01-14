@@ -29,4 +29,14 @@ public class Lists {
 
         return numbers;
     }
+
+    public static int mulitplyNumberList(List<Integer> numList) {
+        int total = 1;
+
+        for (Integer num : numList) {
+            total *= num;
+        }
+
+        return total;
+    }
 }
