@@ -10,12 +10,16 @@ public class Lists {
             numbers.add((int)(Math.random() * 10));
         }
 
-        Integer sum = 0;
-        for(Integer number : numbers) {
-            System.out.println(number);
-            sum += number;
+        System.out.println("Sum: " + sumNumberList(numbers));
+    }
+
+    public static int sumNumberList(List<Integer> numList) {
+        int sum = 0;
+
+        for (Integer num : numList) {
+            sum += num;
         }
 
-        System.out.println("Sum: " + sum);
+        return sum;
     }
 }
