@@ -1,7 +1,7 @@
 package lists;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Lists {
@@ -11,7 +11,7 @@ public class Lists {
         List<Integer> numList = new ArrayList<>(List.of(1,3,2,4,7));
 
         int sum = sumNumberList(numList);
-        int multipliedTotal = mulitplyNumberList(numList);
+        int multipliedTotal = multiplyNumberList(numList);
         double ratio = (double) sum / multipliedTotal;
 
         System.out.println("List: " + numList);
@@ -31,7 +31,7 @@ public class Lists {
     }
 
     public static List<Integer> generateNumberList(int count, int max) {
-        List<Integer> numbers = new ArrayList<Integer>();
+        List<Integer> numbers = new LinkedList<Integer>();
 
         for (int i = 0; i < count; i ++) {
             numbers.add((int) (Math.random() * max) + 1);
@@ -40,7 +40,7 @@ public class Lists {
         return numbers;
     }
 
-    public static int mulitplyNumberList(List<Integer> numList) {
+    public static int multiplyNumberList(List<Integer> numList) {
         int total = 1;
 
         for (Integer num : numList) {
