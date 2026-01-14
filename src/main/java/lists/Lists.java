@@ -1,5 +1,6 @@
 package lists;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +8,16 @@ public class Lists {
     public static void main(String[] args) {
         List<Integer> numbers = generateNumberList(5, 10);
 
-        System.out.println("Sum: " + sumNumberList(numbers));
+        List<Integer> numList = new ArrayList<>(List.of(1,3,2,4,7));
+
+        int sum = sumNumberList(numList);
+        int multipliedTotal = mulitplyNumberList(numList);
+        double ratio = (double) sum / multipliedTotal;
+
+        System.out.println("List: " + numList);
+        System.out.println("Summed: " + sum);
+        System.out.println("Multiplied: " + multipliedTotal);
+        System.out.println("Ration of Summed to Multiplied: " + String.format("%.5f", ratio));
     }
 
     public static int sumNumberList(List<Integer> numList) {
