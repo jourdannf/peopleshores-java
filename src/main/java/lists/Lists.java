@@ -5,10 +5,7 @@ import java.util.List;
 
 public class Lists {
     public static void main(String[] args) {
-        List<Integer> numbers = new ArrayList<Integer>();
-        for (int i = 0; i < 5; ++i) {
-            numbers.add((int)(Math.random() * 10));
-        }
+        List<Integer> numbers = generateNumberList(5, 10);
 
         System.out.println("Sum: " + sumNumberList(numbers));
     }
@@ -21,5 +18,15 @@ public class Lists {
         }
 
         return sum;
+    }
+
+    public static List<Integer> generateNumberList(int count, int max) {
+        List<Integer> numbers = new ArrayList<Integer>();
+
+        for (int i = 0; i < count; i ++) {
+            numbers.add((int) (Math.random() * max) + 1);
+        }
+
+        return numbers;
     }
 }
