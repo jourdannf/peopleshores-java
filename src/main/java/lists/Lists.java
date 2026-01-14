@@ -18,6 +18,20 @@ public class Lists {
         System.out.println("Summed: " + sum);
         System.out.println("Multiplied: " + multipliedTotal);
         System.out.println("Ration of Summed to Multiplied: " + String.format("%.5f", ratio));
+
+        //Calculate average ratio for 1000+ randomly generated lists
+
+        double sumOfRatios = 0;
+        int AMT_OF_LISTS_TO_GENERATE = 15000;
+
+        for (int i = 0; i < AMT_OF_LISTS_TO_GENERATE; ++i) {
+            List<Integer> numbersList = generateNumberList(5, 10);
+            int numsSum = sumNumberList(numbersList);
+            int numsMultipliedTotal = multiplyNumberList(numbersList);
+            sumOfRatios += (double) numsSum/numsMultipliedTotal;
+        }
+
+        System.out.println("Average Ratio of Sums: " + sumOfRatios/AMT_OF_LISTS_TO_GENERATE);
     }
 
     public static int sumNumberList(List<Integer> numList) {
