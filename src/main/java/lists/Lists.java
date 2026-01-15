@@ -5,6 +5,10 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Lists {
+    private static List<List<Integer>> permutations = new ArrayList<>();
+    private static int[] numbersForPermutation = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    private static boolean[] visited;
+
     public static void main(String[] args) {
         List<Integer> numbers = generateNumberList(5, 10);
 
@@ -32,6 +36,22 @@ public class Lists {
         }
 
         System.out.println("Average Ratio of Sums: " + sumOfRatios/AMT_OF_LISTS_TO_GENERATE);
+
+        visited = new boolean[numbersForPermutation.length];
+        List<Integer> path = new ArrayList<>();
+        getAllPermutations(path, permutations);
+
+        sumOfRatios = 0;
+        for (int i = 0; i < permutations.size(); ++i) {
+            int actualSum = sumNumberList(permutations.get(i));
+            int actualMutipliedTotals = multiplyNumberList(permutations.get(i));
+            sumOfRatios = (double) actualSum/actualMutipliedTotals;
+        }
+
+        System.out.println(permutations.size());
+
+        System.out.println("Actual Ratio of Sums: " + sumOfRatios/permutations.size());
+
     }
 
     public static int sumNumberList(List<Integer> numList) {
@@ -62,5 +82,22 @@ public class Lists {
         }
 
         return total;
+    }
+
+    public static void getAllPermutations(List<Integer> path, List<List<Integer>> res) {
+        if (path.size() == 5) {
+            res.add(new ArrayList<>(path));
+            return;
+        }
+
+        for (int i = 0; i < numbersForPermutation.length; ++i) {
+            if (!visited[i]) {
+                visited[i] = true;
+                path.add(numbersForPermutation[i]);
+                getAllPermutations(path, res);
+                path.remove(path.size() - 1);
+                visited[i] = false;
+            }
+        }
     }
 }
