@@ -45,7 +45,7 @@ public class Lists {
         for (int i = 0; i < permutations.size(); ++i) {
             int actualSum = sumNumberList(permutations.get(i));
             int actualMutipliedTotals = multiplyNumberList(permutations.get(i));
-            sumOfRatios = (double) actualSum/actualMutipliedTotals;
+            sumOfRatios += (double) actualSum/actualMutipliedTotals;
         }
 
         System.out.println(permutations.size());
