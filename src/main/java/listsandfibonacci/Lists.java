@@ -1,4 +1,4 @@
-package lists;
+package listsandfibonacci;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -66,6 +66,10 @@ public class Lists {
 
     public static List<Integer> generateNumberList(int count, int max) {
         List<Integer> numbers = new LinkedList<Integer>();
+
+        if (max <= 0 || count < 1 ) {
+            throw new ListException("message");
+        }
 
         for (int i = 0; i < count; i ++) {
             numbers.add((int) (Math.random() * max) + 1);

@@ -1,4 +1,4 @@
-package lists;
+package listsandfibonacci;
 
 public class FibonacciException extends RuntimeException {
     public FibonacciException(int n) {
