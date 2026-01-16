@@ -14,7 +14,7 @@ public class Lists {
             List<Integer> numbers = generateNumberList(5, 10);
 
         }catch (ListException e) {
-            e.getMessage();
+            System.out.println(e.getMessage());
         }
 
         List<Integer> numList = new ArrayList<>(List.of(1,3,2,4,7));
@@ -61,6 +61,10 @@ public class Lists {
         System.out.println(permutations.size());
 
         System.out.println("Actual Ratio of Sums: " + sumOfRatios/permutations.size());
+
+        List<Integer> numsList = new ArrayList<>();
+        customContains(numsList, "str");
+        numsList.contains("str");
 
     }
 
@@ -119,5 +123,11 @@ public class Lists {
         }
     }
 
-
+    public static boolean customContains(List<Integer> numbers, Object o) {
+        if (!(o instanceof Integer)) {
+            throw new ListContainsException("You need to check for an integer value");
+        }else {
+            return numbers.contains(o);
+        }
+    }
 }
