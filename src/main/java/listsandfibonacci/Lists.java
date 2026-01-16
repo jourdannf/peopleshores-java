@@ -10,7 +10,12 @@ public class Lists {
     private static boolean[] visited;
 
     public static void main(String[] args) {
-        List<Integer> numbers = generateNumberList(5, 10);
+        try {
+            List<Integer> numbers = generateNumberList(5, 10);
+
+        }catch (ListException e) {
+            e.getMessage();
+        }
 
         List<Integer> numList = new ArrayList<>(List.of(1,3,2,4,7));
 
@@ -29,10 +34,15 @@ public class Lists {
         int AMT_OF_LISTS_TO_GENERATE = 15000;
 
         for (int i = 0; i < AMT_OF_LISTS_TO_GENERATE; ++i) {
-            List<Integer> numbersList = generateNumberList(5, 10);
-            int numsSum = sumNumberList(numbersList);
-            int numsMultipliedTotal = multiplyNumberList(numbersList);
-            sumOfRatios += (double) numsSum/numsMultipliedTotal;
+            try {
+                List<Integer> numbersList = generateNumberList(5, 10);
+                int numsSum = sumNumberList(numbersList);
+                int numsMultipliedTotal = multiplyNumberList(numbersList);
+                sumOfRatios += (double) numsSum/numsMultipliedTotal;
+            }catch (ListException e) {
+                System.out.println(e.getMessage());
+            }
+
         }
 
         System.out.println("Average Ratio of Sums: " + sumOfRatios/AMT_OF_LISTS_TO_GENERATE);
@@ -44,8 +54,8 @@ public class Lists {
         sumOfRatios = 0;
         for (int i = 0; i < permutations.size(); ++i) {
             int actualSum = sumNumberList(permutations.get(i));
-            int actualMutipliedTotals = multiplyNumberList(permutations.get(i));
-            sumOfRatios += (double) actualSum/actualMutipliedTotals;
+            int actualMultipliedTotals = multiplyNumberList(permutations.get(i));
+            sumOfRatios += (double) actualSum/ actualMultipliedTotals;
         }
 
         System.out.println(permutations.size());
@@ -64,11 +74,15 @@ public class Lists {
         return sum;
     }
 
-    public static List<Integer> generateNumberList(int count, int max) {
+    public static List<Integer> generateNumberList(int count, int max) throws ListException {
         List<Integer> numbers = new LinkedList<Integer>();
 
-        if (max <= 0 || count < 1 ) {
-            throw new ListException("message");
+        if (max <= 0) {
+            throw new ListException("Unable to generate list because max is less than or equal to zero");
+        }
+
+        if (count < 1) {
+            throw new ListException("Unable to generate list because count is less than 1.");
         }
 
         for (int i = 0; i < count; i ++) {
@@ -104,4 +118,6 @@ public class Lists {
             }
         }
     }
+
+
 }

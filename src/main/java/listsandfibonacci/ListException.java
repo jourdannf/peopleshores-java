@@ -1,6 +1,6 @@
 package listsandfibonacci;
 
-public class ListException extends RuntimeException {
+public class ListException extends Exception {
     public ListException(String message) {
         super(message);
     }
