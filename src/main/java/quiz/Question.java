@@ -1,16 +1,17 @@
 package quiz;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Question {
     private static int questionID = 0;
     private int ID;
     private String type;
     private String prompt;
-    private ArrayList<String> choices;
-    private ArrayList<String> answers;
+    private List<String> choices;
+    private List<String> answers;
 
-    Question(String type, String prompt, ArrayList<String> choices, ArrayList<String> answers) {
+    Question(String type, String prompt, List<String> choices, List<String> answers) {
         this.type = type;
         this.prompt = prompt;
         this.choices = choices;
@@ -48,7 +49,7 @@ public class Question {
         this.prompt = prompt;
     }
 
-    public ArrayList<String> getChoices() {
+    public List<String> getChoices() {
         return choices;
     }
 
@@ -56,7 +57,7 @@ public class Question {
         this.choices = choices;
     }
 
-    public ArrayList<String> getAnswers() {
+    public List<String> getAnswers() {
         return answers;
     }
 
@@ -64,3 +65,4 @@ public class Question {
         this.answers = answers;
     }
 }
+
