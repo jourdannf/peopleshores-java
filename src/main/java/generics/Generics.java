@@ -2,6 +2,7 @@ package generics;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 public class Generics {
@@ -18,6 +19,13 @@ public class Generics {
         stack.pop();
         System.out.println(stack.top()); // Expected: "World"
         System.out.println(stack.size()); // Expected: 1
+
+        GenericStack<Integer> intStack = new GenericStack<>();
+        intStack.push(5);
+        intStack.push(3);
+        intStack.push(7);
+        System.out.println(emptyAndGetGreatest(intStack)); // Expected: 7
+        System.out.println(intStack.size()); // Expected: 0
     }
 
     public static <T> List<T> reverse(List<T> items) {
@@ -30,5 +38,15 @@ public class Generics {
         return reversedItems;
     }
 
+    public static <T extends Comparable<T>> T emptyAndGetGreatest(GenericStack<T> stack) {
+        T max = stack.top();
+        int initialSize = stack.size();
 
+        for(int i = 0; i < initialSize; ++i) {
+            max = max.compareTo(stack.top()) < 0 ? stack.top() : max;
+            stack.pop();
+        }
+
+        return max;
+    }
 }
