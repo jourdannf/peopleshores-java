@@ -28,6 +28,17 @@ public class Generics {
         intStack.push(7);
         System.out.println(emptyAndGetGreatest(intStack)); // Expected: 7
         System.out.println(intStack.size()); // Expected: 0
+
+
+        MyLinkedList<Integer> intLinkedList = new MyLinkedList<>();
+        intLinkedList.add(1);
+        intLinkedList.add(2);
+        intLinkedList.add(3);
+        System.out.println(intLinkedList.getSize());
+        System.out.println(intLinkedList.at(2));
+        intLinkedList.remove(3);
+        System.out.println(intLinkedList.getSize());
+        System.out.println(intLinkedList.get(0));
     }
 
     public static <T> List<T> reverse(List<T> items) {
