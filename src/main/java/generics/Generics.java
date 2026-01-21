@@ -10,6 +10,14 @@ public class Generics {
         List<String> strsList = Arrays.asList("Java", "World", "Hello");
         System.out.println(reverse(intsList)); // Expected: [3, 2, 7, 5, 1]
         System.out.println(reverse(strsList)); // Expected: ["Hello", "World", "Java"]
+
+        GenericStack<String> stack = new GenericStack<>();
+        stack.push("World");
+        stack.push("Hello");
+        System.out.println(stack.top()); // Expected: "Hello"
+        stack.pop();
+        System.out.println(stack.top()); // Expected: "World"
+        System.out.println(stack.size()); // Expected: 1
     }
 
     public static <T> List<T> reverse(List<T> items) {
@@ -21,4 +29,6 @@ public class Generics {
 
         return reversedItems;
     }
+
+
 }
