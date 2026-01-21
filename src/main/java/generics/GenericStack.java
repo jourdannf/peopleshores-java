@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
-public class GenericStack<T>  {
+public class GenericStack<T> implements MyQueue<T> {
     private int size = 0;
     Object[] items = new Object[size];
 
@@ -41,35 +41,32 @@ public class GenericStack<T>  {
         items = temp.clone();
     }
 
-//    @Override
-//    public void put(T element) {
-//        LinkedList<T> linkedListItems = (LinkedList<T>) items;
-//        linkedListItems.offerFirst(element);
-//        ++size;
-//    }
-//
-//    @Override
-//    public T get() {
-//
-//    }
-//
-//    @Override
-//    public T poll() {
-//        LinkedList<T> linkedListItems = (LinkedList<T>) items;
-//        --size;
-//        return linkedListItems.removeFirst();
-//
-//    }
-//
-//    @Override
-//    public int getSize(){
-//        return this.size
-//    }
-//
-//    @Override
-//    public boolean isEmpty(){
-//        return this.size == 0;
-//    }
+    @Override
+    public void put(T element) {
+       push(element);
+    }
+
+    @Override
+    public T get() {
+        return this.top();
+    }
+
+    @Override
+    public T poll() {
+        T elem = (T) this.top();
+        this.pop();
+        return elem;
+    }
+
+    @Override
+    public int getSize(){
+        return this.size();
+    }
+
+    @Override
+    public boolean isEmpty(){
+        return this.size == 0;
+    }
 
     int size() {
         return this.size;

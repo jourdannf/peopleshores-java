@@ -14,10 +14,12 @@ public class Generics {
 
         GenericStack<String> stack = new GenericStack<>();
         stack.push("World");
-        stack.push("Hello");
+        stack.put("Cruel");
+        stack.put("Hello");
         System.out.println(stack.top()); // Expected: "Hello"
         stack.pop();
-        System.out.println(stack.top()); // Expected: "World"
+        System.out.println(stack.poll()); // Expected: "Cruel"
+        System.out.println(stack.get()); // Expected: "World
         System.out.println(stack.size()); // Expected: 1
 
         GenericStack<Integer> intStack = new GenericStack<>();
