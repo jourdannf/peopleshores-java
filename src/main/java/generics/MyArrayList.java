@@ -8,11 +8,12 @@ public class MyArrayList<T> implements MyList<T>{
     public void add(T element){
         size ++;
         Object[] temp = new Object[size];
-        temp[0] = element;
 
-        for (int i = 1; i < size; ++i) {
-            temp[i] = items[i - 1];
+        for (int i = 0; i < size - 1; ++i) {
+            temp[i] = items[i];
         }
+
+        temp[size - 1] = element;
 
         items = temp.clone();
     }
@@ -30,7 +31,12 @@ public class MyArrayList<T> implements MyList<T>{
 
         index = at(o);
 
-        if (index != -1) {
+        if (index == 0) {
+            for (int i = 0; i < size; ++i) {
+                temp[i] = items[i + 1];
+            }
+
+        }else if (index > 0) {
             for (int i = 0; i < index; ++i) {
                 temp[i] = items[i];
             }
@@ -38,9 +44,9 @@ public class MyArrayList<T> implements MyList<T>{
             for(int i = index + 1; i < size; ++i) {
                 temp[i] = items[i];
             }
-
-            items = temp.clone();
         }
+
+        items = temp.clone();
     }
 
     @Override

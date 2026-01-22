@@ -1,5 +1,6 @@
 package generics;
 
+import java.security.spec.RSAOtherPrimeInfo;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -29,7 +30,21 @@ public class Generics {
         System.out.println(emptyAndGetGreatest(intStack)); // Expected: 7
         System.out.println(intStack.size()); // Expected: 0
 
+        System.out.println("\nArrayList");
+        MyArrayList<String> stringArrayList = new MyArrayList<>();
+        stringArrayList.add("Hello");
+        stringArrayList.add("World");
+        System.out.println(stringArrayList.getSize());
+        stringArrayList.add("Kind");
+        stringArrayList.add("Heart");
+        System.out.println(stringArrayList.getSize());
+        System.out.println(stringArrayList.at("World"));
+        System.out.println(stringArrayList.get(3));
+        stringArrayList.remove("Hello");
+        System.out.println(stringArrayList.getSize());
+        System.out.println(stringArrayList.get(0));
 
+        System.out.println("\nLinked List");
         MyLinkedList<Integer> intLinkedList = new MyLinkedList<>();
         intLinkedList.add(1);
         intLinkedList.add(2);
