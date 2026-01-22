@@ -11,7 +11,13 @@ import java.util.List;
 
 public class InputOutput {
     public static void main(String[] args) {
-        try (BufferedReader br = Files.newBufferedReader(Paths.get("C:\\Users\\JourdannFraser\\IdeaProjects\\JourdannFraser\\src\\main\\java\\iofilehandling\\Alice.txt"))) {
+        String filePath = "C:\\Users\\JourdannFraser\\IdeaProjects\\JourdannFraser\\src\\main\\java\\iofilehandling\\Alice.txt";
+
+        System.out.println("Word count: " + wordCount(filePath));
+    }
+
+    public static int wordCount(String filePath) {
+        try (BufferedReader br = Files.newBufferedReader(Paths.get(filePath))) {
             String line = br.readLine();
             int wordCount = 0;
 
@@ -26,9 +32,10 @@ public class InputOutput {
                 line = br.readLine();
             }
 
-            System.out.println("Word Count: " + wordCount);
+            return wordCount;
         }catch (IOException e) {
             System.out.println(e.getMessage());
+            return 0;
         }
     }
 }
