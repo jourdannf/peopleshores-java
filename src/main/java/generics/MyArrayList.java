@@ -1,5 +1,7 @@
 package generics;
 
+import java.util.Arrays;
+
 public class MyArrayList<T> implements MyList<T>{
     private int size = 0;
     private Object[] items;
@@ -68,5 +70,10 @@ public class MyArrayList<T> implements MyList<T>{
     @Override
     public boolean isEmpty() {
         return size == 0;
+    }
+
+    @Override
+    public String toString() {
+        return Arrays.toString(items);
     }
 }

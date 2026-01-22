@@ -66,6 +66,16 @@ public class Generics {
         System.out.println(intFIFOQueue.poll());
         System.out.println(intFIFOQueue.getSize());
         System.out.println(intFIFOQueue.get());
+
+        System.out.println("\nMy Map Structure");
+        MyMapStructure<String, Integer> feelings = new MyMapStructure<>();
+        feelings.insert("Happy", 10);
+        feelings.insert("Sad", 2);
+        feelings.insert("Indifference", 9);
+        System.out.println(feelings.getKeys());
+        System.out.println(feelings.getValues());
+        System.out.println(feelings.isEmpty());
+        System.out.println(feelings.get("Sad"));
     }
 
     public static <T> List<T> reverse(List<T> items) {
