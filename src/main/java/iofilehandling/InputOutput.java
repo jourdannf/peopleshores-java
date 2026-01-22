@@ -16,6 +16,7 @@ public class InputOutput {
         Map<String, Integer> wordFreq = wordFrequency(filePath);
 
         System.out.println("Frequency of the word \"half\": " + wordFreq.get("half"));
+        System.out.println("Frequency of the word \"what\": " + wordFreq.get("what"));
     }
 
     public static int wordCount(String filePath) {
@@ -38,6 +39,8 @@ public class InputOutput {
         }
 
         for (String word: allWords) {
+            word = word.toLowerCase();
+
             if (!wordFrequency.containsKey(word)) {
                 wordFrequency.put(word, 1);
                 continue;
