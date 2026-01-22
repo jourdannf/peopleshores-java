@@ -2,7 +2,7 @@ package generics;
 
 public class MyArrayList<T> implements MyList<T>{
     private int size = 0;
-    Object[] items;
+    private Object[] items;
 
     @Override
     public void add(T element){

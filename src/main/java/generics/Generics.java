@@ -54,6 +54,18 @@ public class Generics {
         intLinkedList.remove(3);
         System.out.println(intLinkedList.getSize());
         System.out.println(intLinkedList.get(0));
+
+        System.out.println("\nFIFO Queue");
+        MyFIFOQueue<Integer> intFIFOQueue = new MyFIFOQueue<>();
+        intFIFOQueue.put(10);
+        intFIFOQueue.put(20);
+        intFIFOQueue.put(8);
+        intFIFOQueue.put(18);
+        System.out.println(intFIFOQueue.getSize());
+        System.out.println(intFIFOQueue.get());
+        System.out.println(intFIFOQueue.poll());
+        System.out.println(intFIFOQueue.getSize());
+        System.out.println(intFIFOQueue.get());
     }
 
     public static <T> List<T> reverse(List<T> items) {
