@@ -1,14 +1,15 @@
 package quiz;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Quiz {
     private static int quizID = 0;
     private int ID;
     private String title;
-    private ArrayList<Question> questions;
+    private List<Question> questions;
 
-    Quiz(String title, ArrayList<Question> questions) {
+    Quiz(String title, List<Question> questions) {
         this.title = title;
         this.questions = questions;
 
@@ -20,7 +21,7 @@ public class Quiz {
         return ID;
     }
 
-    public ArrayList<Question> getQuestions() {
+    public List<Question> getQuestions() {
         return questions;
     }
 
