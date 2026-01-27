@@ -90,14 +90,46 @@ public class TodoItemTest {
 
         for (TodoItem item : l.getTodos(true)) {
             assertTrue(item.isComplete());
-//            assertArrayEquals();
         }
 
     }
 
     @Test
     public void getIncompleteTodos() {
+        TodoList l = new TodoList("Test");
+        TodoItem task1 = new TodoItem("Task 1");
+        TodoItem task2 = new TodoItem("Task 2");
+        TodoItem task3 = new TodoItem("Task 3");
 
+        task2.setComplete();
+        task3.setComplete();
+
+        l.addTodo(task1);
+        l.addTodo(task2);
+        l.addTodo(task3);
+
+        for (TodoItem item : l.getTodos(false)) {
+            assertFalse(item.isComplete());
+        }
+    }
+
+    @Test
+    public void getDefaultTodos() {
+        TodoList l = new TodoList("Test");
+        TodoItem task1 = new TodoItem("Task 1");
+        TodoItem task2 = new TodoItem("Task 2");
+        TodoItem task3 = new TodoItem("Task 3");
+
+        task2.setComplete();
+        task3.setComplete();
+
+        l.addTodo(task1);
+        l.addTodo(task2);
+        l.addTodo(task3);
+
+        for (TodoItem item : l.getTodos()) {
+            assertFalse(item.isComplete());
+        }
     }
     
 }
