@@ -5,13 +5,6 @@ import java.util.Objects;
 public class Player {
     private String name;
     private String phoneNumber;
-    private Team team;
-
-    public Player(String name, String phoneNumber, Team team) {
-        this.name = name;
-        this.phoneNumber = phoneNumber;
-        this.team = team;
-    }
 
     public Player(String name, String phoneNumber) {
         this.name = name;
@@ -24,14 +17,6 @@ public class Player {
 
     public String getPhoneNumber() {
         return phoneNumber;
-    }
-
-    public Team getTeam() {
-        return team;
-    }
-
-    public void setTeam(Team assignedTeam) {
-        team = assignedTeam;
     }
 
     @Override

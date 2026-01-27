@@ -5,6 +5,7 @@ import java.util.List;
 
 public class League {
     List<Player> leaguePlayers = new ArrayList<>();
+    List<Team> teams = new ArrayList<>();
 
     public League() {
 
@@ -20,6 +21,10 @@ public class League {
         }
 
         return leaguePlayers.add(playerToAdd);
+    }
+
+    public boolean addTeam(Team teamToAdd) {
+        return teams.add(teamToAdd);
     }
 
     public List<Player> getAllLeaguePlayers(){
