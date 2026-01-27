@@ -2,7 +2,10 @@ import org.junit.jupiter.api.Test;
 import org.mallon.TodoItem;
 import org.mallon.TodoList;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -59,16 +62,36 @@ public class TodoItemTest {
     @Test
     public void getAllTodos() {
         TodoList l = new TodoList("Test");
-        l.addTodo(new TodoItem("Task"));
+        TodoItem item1 = new TodoItem("Task 1");
+        TodoItem item2 = new TodoItem("Task 2");
+        l.addTodo(item1);
+        l.addTodo(item2);
+        List<TodoItem> expectedItems = Arrays.asList(item1, item2);
 
-        Iterator<TodoItem> toDoItems = l.getTodos().iterator();
+        List<TodoItem> items = new ArrayList<>();
+        l.getAllTodos().forEach(items::add);
 
-        assertTrue(toDoItems.hasNext());
-        assertEquals("Task", toDoItems.next().getTitle());
+        assertArrayEquals(expectedItems.toArray(), items.toArray());
     }
 
     @Test
     public void getCompleteTodos() {
+        TodoList l = new TodoList("Test");
+        TodoItem task1 = new TodoItem("Task 1");
+        TodoItem task2 = new TodoItem("Task 2");
+        TodoItem task3 = new TodoItem("Task 3");
+
+        task2.setComplete();
+        task3.setComplete();
+
+        l.addTodo(task1);
+        l.addTodo(task2);
+        l.addTodo(task3);
+
+        for (TodoItem item : l.getTodos(true)) {
+            assertTrue(item.isComplete());
+//            assertArrayEquals();
+        }
 
     }
 
