@@ -1,7 +1,9 @@
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import sportsleague.League;
 import sportsleague.Player;
 import sportsleague.LeaguePlayerException;
+import sportsleague.Team;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +25,18 @@ public class PlayerTest {
         List<Player> expectedLeaguePlayers = new ArrayList<>();
         expectedLeaguePlayers.add(p1);
 
+        assertTrue(league.addPlayer(p1));
+    }
+
+    @Test
+    public void addPlayerToLeagueWTeam() {
+        Team t1 = new Team();
+        Player p2 = new Player("Name", "1234567890", t1);
+
+        List<Player> expectedLeaguePlayers = new ArrayList<>();
+        expectedLeaguePlayers.add(p1);
+
+        assertEquals(t1, p2.getTeam());
         assertTrue(league.addPlayer(p1));
     }
 
@@ -67,5 +81,29 @@ public class PlayerTest {
         assertArrayEquals(expectedLeaguePlayers.toArray(), league.getAllLeaguePlayers().toArray());
     }
 
+    @Test
+    public void getFreeAgentPlayerTeam() {
+        assertNull(p1.getTeam());
+    }
 
+    @Test
+    public void assignPlayerTeam() {
+        Team t1 = new Team();
+
+        p1.setTeam(t1);
+
+        assertEquals(t1, p1.getTeam());
+    }
+
+    @Test
+    @Disabled
+    public void assignPlayerFullTeam() {
+
+    }
+
+    @Test
+    @Disabled
+    public void removePlayerFromTeam() {
+
+    }
 }
