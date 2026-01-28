@@ -17,7 +17,7 @@ public class TeamTest {
     public void createTeam() {
         assertEquals("Name", t1.getName());
         assertEquals("123456789", t1.getPhoneNumber());
-        assertNull(t1.getTeamPlayers());
+        assertEquals(0, t1.getTeamPlayers().size());
         assertNull(t1.getCoaches());
         assertNull(t1.getManagers());
     }
@@ -53,12 +53,30 @@ public class TeamTest {
     }
 
     @Test
-    public void addTooManyCoaches() {
+    public void addCoachToTeam() {
+        assertTrue(t1.addCoach("Name"));
+    }
 
+    @Test
+    public void addTooManyCoaches() {
+        for (int i = 0; i < 3; ++i) {
+            t1.addCoach("Name " + i);
+        }
+
+        assertThrows(TeamException.class, () -> t1.addCoach("Name3"));
+    }
+
+    @Test
+    public void addManagerToTeam() {
+        assertTrue(t1.addManager("Manager Name"));
     }
 
     @Test
     public void addTooManyManagers() {
+        for (int i = 0; i < 2; ++i) {
+            t1.addManager("Name" + i);
+        }
 
+        assertThrows(TeamException.class, () -> t1.addManager("Name2"));
     }
 }
