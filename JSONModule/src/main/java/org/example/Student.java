@@ -1,5 +1,8 @@
 package org.example;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +13,8 @@ public class Student {
     private boolean feesPaid;
     List<Integer> allMarks = new ArrayList<>();
 
-    Student(String firstName, String lastName, int age, boolean feesPaid, List<Integer> allMarks) {
+    @JsonCreator
+    Student(@JsonProperty("firstName") String firstName, @JsonProperty("lastName") String lastName, @JsonProperty("age") int age, @JsonProperty("feesPaid") boolean feesPaid, @JsonProperty("allMarks") List<Integer> allMarks) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.age = age;
@@ -22,39 +26,30 @@ public class Student {
         return firstName;
     }
     
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-    
     public String getLastName() {
         return lastName;
-    }
-    
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
     }
     
     public int getAge() {
         return age;
     }
     
-    public void setAge(int age) {
-        this.age = age;
-    }
-    
     public boolean isFeesPaid() {
         return feesPaid;
     }
 
-    public void setFeesPaid(boolean feesPaid) {
-        this.feesPaid = feesPaid;
-    }
-    
     public List<Integer> getAllMarks() {
         return new ArrayList<>(allMarks);
     }
-    
-    public void setAllMarks(List<Integer> allMarks) {
-        this.allMarks = allMarks;
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", age=" + age +
+                ", feesPaid=" + feesPaid +
+                ", allMarks=" + allMarks +
+                '}';
     }
 }

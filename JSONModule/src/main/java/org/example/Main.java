@@ -19,5 +19,14 @@ public class Main {
         String jsonString = mapper.writeValueAsString(s1);
 
         System.out.println(jsonString);
+
+        String input = "{\"type\":\"Cat\",\"name\":\"fluffles\",\"age\":3}";
+
+        Animal fluffles = mapper.readValue(input, Animal.class);
+        System.out.println(fluffles);
+
+        Student jourdann = mapper.readValue(jsonString, Student.class);
+        System.out.println(jourdann);
+
     }
 }
