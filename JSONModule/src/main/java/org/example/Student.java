@@ -21,26 +21,6 @@ public class Student {
         this.feesPaid = feesPaid;
         this.allMarks = allMarks;
     }
-    
-    public String getFirstName() {
-        return firstName;
-    }
-    
-    public String getLastName() {
-        return lastName;
-    }
-    
-    public int getAge() {
-        return age;
-    }
-    
-    public boolean isFeesPaid() {
-        return feesPaid;
-    }
-
-    public List<Integer> getAllMarks() {
-        return new ArrayList<>(allMarks);
-    }
 
     @Override
     public String toString() {
