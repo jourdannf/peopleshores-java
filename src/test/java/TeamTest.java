@@ -6,7 +6,6 @@ import sportsleague.TeamException;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TeamTest {
@@ -18,14 +17,16 @@ public class TeamTest {
         assertEquals("Name", t1.getName());
         assertEquals("123456789", t1.getPhoneNumber());
         assertEquals(0, t1.getTeamPlayers().size());
-        assertNull(t1.getCoaches());
-        assertNull(t1.getManagers());
+        assertNotNull(t1.getCoaches());
+        assertNotNull(t1.getManagers());
     }
 
     @Test
     public void addTeamToLeague() {
         assertTrue(league.addTeam(t1));
+
     }
+
 
     @Test
     public void addTeamWithNoPlayers() {
